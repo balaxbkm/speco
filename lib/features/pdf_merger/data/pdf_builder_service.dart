@@ -112,9 +112,9 @@ _Fit _fitPage(_Page page, int budget) {
   for (final dpi in _dpiSteps) {
     final image = page.at(dpi);
     final last = dpi == _dpiSteps.last;
-    Uint8List at(int q) => img.JpegEncoder(
-      quality: q,
-    ).encode(image, chroma: img.JpegChroma.yuv420);
+    Uint8List at(int q) =>
+        img.JpegEncoder(quality: q)
+            .encode(image, chroma: img.JpegChroma.yuv420);
     final mid = at(50);
     if (mid.length > budget && !last) continue;
     var best = mid, lo = 51, hi = 92, top = 50;

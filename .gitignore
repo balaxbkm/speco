@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Release secrets and IDs
+/android/key.properties
+*.jks
+/config/prod.json
+/ios/Flutter/Admob.xcconfig

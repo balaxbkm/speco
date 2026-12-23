@@ -1,1 +1,450 @@
-{"@@locale":"en","appName":"Speco"}
+{
+  "@@locale": "en",
+  "appName": "Speco",
+  "tagline": "Exact exam photo & PDF specs",
+  "settings": "Settings",
+  "searchHint": "Search SSC, UPSC, IBPS...",
+  "privacyEyebrow": "Private by design",
+  "privacyTitle": "Your files stay on this phone",
+  "privacyBody": "Photos and PDFs are never uploaded",
+  "privacyDetail": "Speco resizes, cleans and merges your files on this phone. Your photos, signatures and PDFs are never sent anywhere.",
+  "privacyAds": "The free version shows ads, and those use the internet. The ad service never gets your files.",
+  "readPolicy": "Read the privacy policy",
+  "quickTools": "Quick tools",
+  "resizePhoto": "Resize Photo",
+  "cleanSignatureTool": "Clean Signature",
+  "mergePdf": "Merge to PDF",
+  "customSize": "Custom Size",
+  "popularExams": "Popular exams",
+  "seeAll": "See all",
+  "recentExports": "Recent exports",
+  "removeAdsForever": "Remove Ads Forever",
+  "onePayment": "One payment, no subscription",
+  "examPresets": "Exam presets",
+  "filterAll": "All",
+  "filterPhoto": "Photo",
+  "filterSignature": "Signature",
+  "filterPdf": "PDF",
+  "filterMine": "Mine",
+  "checkNotice": "Check notice",
+  "portalLive": "Portal takes photo live",
+  "clearSearch": "Clear search",
+  "noResults": "No preset for \"{query}\"",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noResultsBody": "Create one with the sizes from your notice.",
+  "createPreset": "Create preset",
+  "noMine": "No presets of your own yet",
+  "disclaimer": "Exam specs may change between recruitment cycles; always verify dimensions and KB limits against the latest official notification before submitting.",
+  "liveNotice": "This portal usually takes your photo live during the application, so you may not need to upload one.",
+  "bothNotice": "You'll also take a live photo on the portal.",
+  "dimensions": "Dimensions",
+  "fileSize": "File size",
+  "format": "Format",
+  "pageSize": "Page size",
+  "edited": "Edited",
+  "tips": "Tips",
+  "changeLimits": "Change these limits",
+  "changeLimitsHint": "If your notice says something different",
+  "width": "Width",
+  "height": "Height",
+  "minKb": "Min KB",
+  "maxKb": "Max KB",
+  "reset": "Reset",
+  "saveAsPreset": "Save as my preset",
+  "presetsUsed": "{used} of {limit} free presets used",
+  "@presetsUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "presetsUnlimited": "Unlimited presets",
+  "errMin": "Minimum must be lower than maximum.",
+  "errSize": "Use a size between 16 and 6000 px.",
+  "errMax": "Use a limit between 2 and 10,240 KB.",
+  "atDpi": "= {size} px at {dpi} DPI",
+  "@atDpi": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "dpi": {
+        "type": "int"
+      }
+    }
+  },
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "addPages": "Add pages",
+  "cameraDenied": "Camera access is off. Use Gallery, or allow it in Settings.",
+  "photosDenied": "Photo access is off. Allow it in Settings to save here.",
+  "lockedSize": "{size} px, locked",
+  "@lockedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "rotate": "Rotate 90 degrees",
+  "adjust": "Zoom and straighten",
+  "zoom": "Zoom",
+  "straighten": "Straighten",
+  "strip": "Name and date strip",
+  "stripHint": "Only if your notice asks for it",
+  "stripName": "Name",
+  "stripDate": "Photo date (DD-MM-YYYY)",
+  "stripTooLong": "This name is too long for the strip. Use a shorter form.",
+  "cleanSignature": "Clean signature",
+  "cleanHint": "Makes ink dark and paper white",
+  "lighter": "Lighter",
+  "darker": "Darker",
+  "holdOriginal": "Hold the image to see the original",
+  "inkUnclear": "Signature isn't clear. Move the slider or retake in better light.",
+  "choosePreset": "Choose preset",
+  "choosePresetHint": "Sets the size and KB limit",
+  "createFile": "Create file",
+  "working": "Working",
+  "decreaseSize": "Smaller file",
+  "increaseSize": "Larger file",
+  "discardTitle": "Discard this edit?",
+  "discardBody": "Your changes will be lost.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "portalReady": "Portal Ready",
+  "overLimit": "Over limit",
+  "underLimit": "Under minimum",
+  "readyTitle": "Ready to upload",
+  "notReadyTitle": "Not ready yet",
+  "matchesPreset": "Matches the {preset} preset, {range} KB",
+  "@matchesPreset": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "matchesEdited": "Matches your edited limits, {range} KB",
+  "@matchesEdited": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "overBy": "{amount} KB over the {max} KB maximum",
+  "@overBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "underBy": "{amount} KB under the {min} KB minimum",
+  "@underBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "cantReach": "Can't reach {max} KB at this size. Smaller dimensions or a higher limit will work.",
+  "@cantReach": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "cantReachPdf": "Can't fit these pages in {max} KB. Remove pages or raise the limit.",
+  "@cantReachPdf": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "before": "Before",
+  "after": "After",
+  "compare": "Compare before and after",
+  "sizeChange": "{before} to {after}",
+  "@sizeChange": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "exact": "exact",
+  "matches": "matches",
+  "over": "over",
+  "under": "under",
+  "near": "near limit",
+  "padded": "Filled to reach the {min} KB minimum. Image unchanged.",
+  "@padded": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "paddedPdf": "Filled to reach the {min} KB minimum. Pages unchanged.",
+  "@paddedPdf": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "enlarged": "This image is small. It was enlarged to {size} px and may look soft.",
+  "@enlarged": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fileName": "File name",
+  "rename": "Rename file",
+  "save": "Save",
+  "saved": "Saved",
+  "share": "Share",
+  "addToPdf": "Add to PDF",
+  "done": "Done",
+  "savedPhotos": "Saved to Photos",
+  "savedFile": "PDF saved",
+  "cancel": "Cancel",
+  "changeLimitsAction": "Change limits",
+  "chooseAnother": "Choose another image",
+  "cantOpen": "Can't open this image",
+  "cantOpenBody": "Try a JPEG, PNG or HEIC.",
+  "cantOpenPdf": "Can't open this PDF. It may be damaged or need a password.",
+  "noSpace": "Not enough space to save. Free some space, then save again.",
+  "saveFailed": "Couldn't save the file. Try again.",
+  "shareFailed": "Couldn't share the file. Try again.",
+  "somethingWrong": "Something went wrong. Try again.",
+  "preview": "Preview",
+  "pdfPages": "{count,plural, =0{No pages yet} =1{1 page} other{{count} pages}}",
+  "@pdfPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createPdf": "{count,plural, =0{Create PDF} =1{Create PDF, 1 page} other{Create PDF, {count} pages}}",
+  "@createPdf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addScans": "Photos or scans",
+  "addPdf": "PDF files",
+  "reorderHint": "Hold a page to reorder. PDF pages are converted to images so the file fits the KB limit.",
+  "maxSizeKb": "Max size, KB",
+  "otherSize": "Other",
+  "page": "Page {n}",
+  "@page": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removePage": "Remove page {n}",
+  "@removePage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rotatePage": "Rotate page {n}",
+  "@rotatePage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pageRemoved": "Page removed",
+  "undo": "Undo",
+  "moveEarlier": "Move earlier",
+  "moveLater": "Move later",
+  "hardToRead": "Text may be hard to read. Remove pages or raise the limit.",
+  "previewNote": "This is exactly how your pages will look.",
+  "portrait": "{size} portrait",
+  "@portrait": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "upToKb": "up to {max} KB",
+  "@upToKb": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeKb": "{range} KB",
+  "@rangeKb": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "readingPages": "Adding pages",
+  "mergeEmpty": "Add photos, scans or PDFs to start",
+  "noPdfPreset": "Any PDF",
+  "myPresets": "My presets",
+  "newPreset": "New preset",
+  "editPreset": "Edit preset",
+  "presetName": "Name",
+  "presetNameHint": "As written in your notice",
+  "type": "Type",
+  "typeThumb": "Thumb",
+  "typePdf": "PDF",
+  "dpiTag": "DPI tag (optional)",
+  "dpiError": "Use a DPI between 50 and 600.",
+  "pngHint": "PNG can't be compressed to an exact size. Use JPEG if your portal has a tight KB limit.",
+  "nameRequired": "Give this preset a name.",
+  "required": "Enter a value.",
+  "edit": "Edit",
+  "duplicate": "Duplicate",
+  "delete": "Delete",
+  "copyOf": "{name} copy",
+  "@copyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetDeleted": "Preset deleted",
+  "presetSaved": "Preset saved",
+  "myPresetsEmpty": "Save sizes you use often. They stay on this phone.",
+  "freeCount": "{used} of {limit} free",
+  "@freeCount": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "limitReached": "You've used your {limit} free presets.",
+  "@limitReached": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "moreOptions": "More options for {name}",
+  "@moreOptions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proName": "Speco Pro",
+  "proBody": "No ads and unlimited custom presets. One payment, no subscription.",
+  "buy": "Remove ads, {price}",
+  "@buy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyNoPrice": "Remove ads",
+  "pending": "Waiting for payment approval",
+  "owned": "Ads removed. Thank you.",
+  "purchaseFailed": "The payment didn't go through. You weren't charged.",
+  "storeDown": "Connect to the internet once to buy or restore. After that, Pro works offline.",
+  "restore": "Restore Purchases",
+  "restored": "Purchase restored",
+  "notRestored": "No purchase found on this store account.",
+  "notNow": "Not now",
+  "history": "Export history",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "english": "English",
+  "hindi": "Hindi",
+  "tamil": "Tamil",
+  "comingSoon": "Coming soon",
+  "privacyPolicy": "Privacy policy",
+  "adPrivacy": "Ad privacy choices",
+  "aboutSpecs": "About exam specs",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "licenses": "Open-source licences",
+  "aboutSpecsBody": "Presets are starting points gathered from exam guides. Portals change their rules, sometimes in the middle of a cycle.\n\nItems marked \"Check notice\" had sources that disagree. If your notice gives different numbers, open the preset and change the limits before you make the file.\n\nSpeco is not connected to any exam body or government department.",
+  "historyEmpty": "Files you save or share will show here.",
+  "clearAll": "Clear all",
+  "clearAllTitle": "Clear export history?",
+  "clearAllBody": "Copies you saved to your phone are kept.",
+  "historyDeleted": "Removed from history. Saved copies are kept.",
+  "exportAgain": "Export again",
+  "fileMissing": "This file is no longer in history storage.",
+  "apply": "Apply",
+  "search": "Search",
+  "openPrivacy": "How your files are handled",
+  "back": "Back",
+  "closeLabel": "Close",
+  "kbLimitSemantics": "{value} KB. Allowed {min} to {max} KB.",
+  "@kbLimitSemantics": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ad": "Ad"
+}

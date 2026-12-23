@@ -4,7 +4,8 @@ import 'dart:io';
 ///
 /// These are Google's public test units. Before release, pass real IDs with
 /// `--dart-define-from-file=config/prod.json` and set the AdMob app ID in
-/// `android/app/build.gradle.kts` and `ios/Flutter/*.xcconfig`.
+/// `android/key.properties` and `ios/Flutter/Admob.xcconfig`. See
+/// `docs/release.md`.
 abstract final class AdConfig {
   static const _androidBanner = String.fromEnvironment(
     'ANDROID_BANNER_ID',

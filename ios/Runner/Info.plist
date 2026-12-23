@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>speco</string>
+	<string>Speco</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -24,6 +24,25 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>GADApplicationIdentifier</key>
+	<string>$(ADMOB_APP_ID)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Speco uses the camera when you take a photo of yourself or your signature. It stays on this phone.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Speco saves your finished image to Photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Speco opens the photo you choose so it can resize it. It is never uploaded.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This lets the ads shown be more relevant to you. Your photos and PDFs are never shared.</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

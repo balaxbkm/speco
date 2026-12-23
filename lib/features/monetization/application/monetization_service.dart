@@ -61,10 +61,10 @@ class MonetizationService extends Notifier<MonetizationState> {
 
   @override
   MonetizationState build() {
-    final sub = ref.watch(storeGatewayProvider).events.listen(
-      _onStoreEvent,
-      onError: (Object _) {},
-    );
+    final sub = ref
+        .watch(storeGatewayProvider)
+        .events
+        .listen(_onStoreEvent, onError: (Object _) {});
     ref.onDispose(sub.cancel);
     // Read from the phone, so Pro works with no connection.
     final owned = ref.watch(prefsProvider).getBool(_proKey) ?? false;

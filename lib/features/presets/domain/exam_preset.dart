@@ -137,7 +137,8 @@ class ExamPreset {
   String get title {
     if (isCustom || examName.isEmpty) return document;
     final exam = examName.split(' / ').first;
-    final keep = document.length > 1 && document[1] == document[1].toUpperCase();
+    final keep =
+        document.length > 1 && document[1] == document[1].toUpperCase();
     return '$exam ${keep ? document : document[0].toLowerCase() + document.substring(1)}';
   }
 

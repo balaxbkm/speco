@@ -11,7 +11,9 @@ Uint8List picture(int w, int h, {double noise = 14, int seed = 1}) {
   final r = math.Random(seed), out = Uint8List(w * h * 4);
   for (var y = 0, i = 0; y < h; y++) {
     for (var x = 0; x < w; x++, i += 4) {
-      final face = math.pow((x / w - .5) / .28, 2) + math.pow((y / h - .45) / .33, 2) < 1;
+      final face =
+          math.pow((x / w - .5) / .28, 2) + math.pow((y / h - .45) / .33, 2) <
+          1;
       final n = (r.nextDouble() - .5) * noise;
       out[i] = ((face ? 190 : 225 - 50 * x / w) + n).clamp(0, 255).toInt();
       out[i + 1] = ((face ? 130 : 220 - 30 * y / h) + n).clamp(0, 255).toInt();
@@ -22,7 +24,8 @@ Uint8List picture(int w, int h, {double noise = 14, int seed = 1}) {
   return out;
 }
 
-Uint8List flat(int w, int h) => Uint8List(w * h * 4)..fillRange(0, w * h * 4, 255);
+Uint8List flat(int w, int h) =>
+    Uint8List(w * h * 4)..fillRange(0, w * h * 4, 255);
 
 EncodedImage run(
   Uint8List rgba,
@@ -57,7 +60,11 @@ void main() {
     'IBPS declaration': (800, 400, 50.0, 100.0),
   };
   for (final MapEntry(key: name, value: (w, h, lo, hi)) in cases.entries) {
-    for (final (label, src) in [('photo', picture(w, h)), ('blank', flat(w, h)), ('noisy', picture(w, h, noise: 120))]) {
+    for (final (label, src) in [
+      ('photo', picture(w, h)),
+      ('blank', flat(w, h)),
+      ('noisy', picture(w, h, noise: 120)),
+    ]) {
       test('$name from a $label source lands inside both KB readings', () {
         final win = KbWindow(lo, hi);
         final r = run(src, w, h, win);
@@ -104,7 +111,12 @@ void main() {
   });
 
   test('reports failure instead of returning a wrong file as good', () {
-    final r = run(picture(1000, 1000, noise: 200), 1000, 1000, const KbWindow(2, 5));
+    final r = run(
+      picture(1000, 1000, noise: 200),
+      1000,
+      1000,
+      const KbWindow(2, 5),
+    );
     expect(r.fits, isFalse);
     expect(r.bytes.length, greaterThan(5000));
   });
@@ -112,11 +124,20 @@ void main() {
   test('a rule narrower than the KB difference still resolves', () {
     const win = KbWindow(49, 50);
     expect(win.minBytes, lessThan(win.maxBytes));
-    expect(win.contains(run(flat(300, 300), 300, 300, win).bytes.length), isTrue);
+    expect(
+      win.contains(run(flat(300, 300), 300, 300, win).bytes.length),
+      isTrue,
+    );
   });
 
   test('writes the DPI tag', () {
-    final b = run(picture(200, 230), 200, 230, const KbWindow(20, 50), dpi: 200).bytes;
+    final b = run(
+      picture(200, 230),
+      200,
+      230,
+      const KbWindow(20, 50),
+      dpi: 200,
+    ).bytes;
     expect(b[13], 1);
     expect(b[14] << 8 | b[15], 200);
     expect(b[16] << 8 | b[17], 200);
@@ -124,11 +145,20 @@ void main() {
 
   test('is deterministic', () {
     final s = picture(200, 230);
-    expect(run(s, 200, 230, const KbWindow(20, 50)).bytes, run(s, 200, 230, const KbWindow(20, 50)).bytes);
+    expect(
+      run(s, 200, 230, const KbWindow(20, 50)).bytes,
+      run(s, 200, 230, const KbWindow(20, 50)).bytes,
+    );
   });
 
   test('PNG is padded up and stays readable', () {
-    final r = run(flat(200, 100), 200, 100, const KbWindow(10, 50), format: OutputFormat.png);
+    final r = run(
+      flat(200, 100),
+      200,
+      100,
+      const KbWindow(10, 50),
+      format: OutputFormat.png,
+    );
     expect(r.fits, isTrue);
     expect(img.decodePng(r.bytes)!.width, 200);
   });
@@ -141,7 +171,11 @@ void main() {
       for (var y = 0, i = 0; y < h; y++) {
         for (var x = 0; x < w; x++, i += 4) {
           final light = 1 - .45 * x / w;
-          final on = ink && x > 30 && x < 270 && (y - 50 - 25 * math.sin(x / 18)).abs() < 2.5;
+          final on =
+              ink &&
+              x > 30 &&
+              x < 270 &&
+              (y - 50 - 25 * math.sin(x / 18)).abs() < 2.5;
           final p = on ? [70, 75, 120] : [235, 222, 180];
           for (var c = 0; c < 3; c++) {
             o[i + c] = (p[c] * light).round();
@@ -164,7 +198,10 @@ void main() {
     });
 
     test('blank paper reports almost no ink', () {
-      expect(cleanSignature(paper(ink: false), 300, 100, .5).coverage, lessThan(minInk));
+      expect(
+        cleanSignature(paper(ink: false), 300, 100, .5).coverage,
+        lessThan(minInk),
+      );
     });
 
     test('darker keeps at least as much ink as lighter', () {

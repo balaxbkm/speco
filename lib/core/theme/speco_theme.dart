@@ -35,40 +35,55 @@ abstract final class SpecoText {
     letterSpacing: -0.5,
   );
   static const section = TextStyle(
+    letterSpacing: 0,
     fontSize: 16,
     height: 22 / 16,
     fontWeight: FontWeight.w600,
   );
   static const card = TextStyle(
+    letterSpacing: 0,
     fontSize: 15,
     height: 21 / 15,
     fontWeight: FontWeight.w500,
   );
-  static const body = TextStyle(fontSize: 15, height: 21 / 15);
-  static const small = TextStyle(fontSize: 13, height: 18 / 13);
+  static const body = TextStyle(
+    letterSpacing: 0,
+    fontSize: 15,
+    height: 21 / 15,
+  );
+  static const small = TextStyle(
+    letterSpacing: 0,
+    fontSize: 13,
+    height: 18 / 13,
+  );
   static const button = TextStyle(
+    letterSpacing: 0,
     fontSize: 16,
     height: 20 / 16,
     fontWeight: FontWeight.w600,
   );
   static const label = TextStyle(
+    letterSpacing: 0,
     fontSize: 13,
     height: 17 / 13,
     fontWeight: FontWeight.w500,
   );
   static const pill = TextStyle(
+    letterSpacing: 0,
     fontSize: 12.5,
     height: 18 / 12.5,
     fontWeight: FontWeight.w600,
     fontFeatures: _tnum,
   );
   static const input = TextStyle(
+    letterSpacing: 0,
     fontSize: 17,
     height: 22 / 17,
     fontWeight: FontWeight.w500,
     fontFeatures: _tnum,
   );
   static const value = TextStyle(
+    letterSpacing: 0,
     fontSize: 15,
     height: 21 / 15,
     fontWeight: FontWeight.w600,
@@ -78,6 +93,7 @@ abstract final class SpecoText {
   /// Inter's contextual alternates draw "200x230" as "200×230", which would
   /// misstate a real file name.
   static const fileName = TextStyle(
+    letterSpacing: 0,
     fontSize: 15,
     height: 21 / 15,
     fontFeatures: [FontFeature.disable('calt')],

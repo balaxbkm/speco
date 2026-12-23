@@ -5,15 +5,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:speco/features/presets/domain/exam_preset.dart';
 
 void main() {
-  final json =
-      jsonDecode(File('assets/data/exam_presets.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final json = jsonDecode(
+    File('assets/data/exam_presets.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final exams = parseExams(json);
   ExamPreset get(String id) =>
       exams.expand((e) => e.presets).firstWhere((p) => p.id == id);
 
   test('the bundled library has every exam group in the brief', () {
-    expect(exams.map((e) => e.id), containsAll(['ssc', 'upsc', 'ibps', 'nta', 'rrb', 'tnpsc', 'state-psc']));
+    expect(
+      exams.map((e) => e.id),
+      containsAll(['ssc', 'upsc', 'ibps', 'nta', 'rrb', 'tnpsc', 'state-psc']),
+    );
     for (final e in exams) {
       expect(e.presets, isNotEmpty);
     }
@@ -47,10 +50,22 @@ void main() {
 
   test('bad data is rejected', () {
     Map<String, dynamic> base() => get('ibps-photo').toJson();
-    expect(() => ExamPreset.fromJson(base()..['format'] = 'gif'), throwsFormatException);
-    expect(() => ExamPreset.fromJson(base()..['minKb'] = 60), throwsFormatException);
-    expect(() => ExamPreset.fromJson(base()..['width'] = 0), throwsFormatException);
-    expect(() => parseExams({'schemaVersion': 2, 'exams': <Object>[]}), throwsFormatException);
+    expect(
+      () => ExamPreset.fromJson(base()..['format'] = 'gif'),
+      throwsFormatException,
+    );
+    expect(
+      () => ExamPreset.fromJson(base()..['minKb'] = 60),
+      throwsFormatException,
+    );
+    expect(
+      () => ExamPreset.fromJson(base()..['width'] = 0),
+      throwsFormatException,
+    );
+    expect(
+      () => parseExams({'schemaVersion': 2, 'exams': <Object>[]}),
+      throwsFormatException,
+    );
   });
 
   group('overrides', () {
@@ -63,15 +78,25 @@ void main() {
       expect(p.window.maxKb, 50);
     });
     test('typing the original value clears the mark', () {
-      expect(p.withOverrides(const SpecOverrides(maxKb: 50)).isOverridden, isFalse);
+      expect(
+        p.withOverrides(const SpecOverrides(maxKb: 50)).isOverridden,
+        isFalse,
+      );
     });
     test('changing the size drops the cm label', () {
       final s = get('ssc-photo');
-      expect(s.withOverrides(const SpecOverrides(width: 300)).sizeLabel, isNull);
-      expect(s.withOverrides(const SpecOverrides(maxKb: 60)).sizeLabel, '3.5×4.5 cm');
+      expect(
+        s.withOverrides(const SpecOverrides(width: 300)).sizeLabel,
+        isNull,
+      );
+      expect(
+        s.withOverrides(const SpecOverrides(maxKb: 60)).sizeLabel,
+        '3.5×4.5 cm',
+      );
     });
     test('limits', () {
-      SpecProblem? v(double lo, double hi, [int? w]) => validateSpec(minKb: lo, maxKb: hi, width: w);
+      SpecProblem? v(double lo, double hi, [int? w]) =>
+          validateSpec(minKb: lo, maxKb: hi, width: w);
       expect(v(20, 50, 200), isNull);
       expect(v(50, 50), SpecProblem.minAboveMax);
       expect(v(60, 50), SpecProblem.minAboveMax);
@@ -89,7 +114,11 @@ void main() {
     expect(w.status(49200), SizeStatus.near);
     expect(w.status(20600), SizeStatus.near);
     expect(w.status(50001), SizeStatus.over);
-    expect(w.status(20100), SizeStatus.under, reason: '20.1 KB fails a 1,024-byte portal');
+    expect(
+      w.status(20100),
+      SizeStatus.under,
+      reason: '20.1 KB fails a 1,024-byte portal',
+    );
     expect(SizeStatus.near.passes, isTrue);
     expect(const KbWindow(0, 300).status(5000), SizeStatus.ready);
   });
@@ -101,8 +130,10 @@ void main() {
   });
 
   group('search', () {
-    List<String> find(String q, [DocumentKind? k]) =>
-        [for (final e in searchExams(exams, q, kind: k)) ...e.presets.map((p) => p.id)];
+    List<String> find(String q, [DocumentKind? k]) => [
+      for (final e in searchExams(exams, q, kind: k))
+        ...e.presets.map((p) => p.id),
+    ];
     test('matches exams, aliases and documents', () {
       expect(find('cgl'), containsAll(['ssc-photo', 'ssc-signature']));
       expect(find('bank sign'), ['ibps-signature']);

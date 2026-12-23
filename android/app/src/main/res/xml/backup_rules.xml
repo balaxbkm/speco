@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings and presets only. Photos and PDFs stay on this phone. -->
+<full-backup-content>
+    <include domain="sharedpref" path="."/>
+</full-backup-content>

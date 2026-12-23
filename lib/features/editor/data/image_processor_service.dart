@@ -119,9 +119,8 @@ const _minQuality = 5, _maxQuality = 98;
 (Uint8List, int) _fitJpeg(img.Image image, KbWindow win, int target) {
   (Uint8List, int) search(img.JpegChroma chroma) {
     final cache = <int, Uint8List>{};
-    Uint8List at(int q) => cache[q] ??= img.JpegEncoder(
-      quality: q,
-    ).encode(image, chroma: chroma);
+    Uint8List at(int q) =>
+        cache[q] ??= img.JpegEncoder(quality: q).encode(image, chroma: chroma);
 
     var lo = _minQuality, hi = _maxQuality, best = _minQuality;
     while (lo <= hi) {
@@ -182,10 +181,7 @@ Uint8List _fitPng(img.Image image, int max) {
   var out = img.encodePng(image, level: 9);
   for (final colors in [256, 64, 16]) {
     if (out.length <= max) break;
-    out = img.encodePng(
-      img.quantize(image, numberOfColors: colors),
-      level: 9,
-    );
+    out = img.encodePng(img.quantize(image, numberOfColors: colors), level: 9);
   }
   return out;
 }
@@ -259,7 +255,8 @@ Uint8List _padPng(Uint8List b, int goal) {
 /// Local mean using summed-area tables, optionally only over [mask].
 Float32List _boxMean(Uint8List v, Uint8List? mask, int w, int h, int r) {
   final stride = w + 1;
-  final sum = Float64List(stride * (h + 1)), count = Float64List(stride * (h + 1));
+  final sum = Float64List(stride * (h + 1)),
+      count = Float64List(stride * (h + 1));
   for (var y = 0; y < h; y++) {
     var a = 0.0, c = 0.0;
     for (var x = 0; x < w; x++) {

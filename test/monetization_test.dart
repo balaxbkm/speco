@@ -86,7 +86,8 @@ void main() {
   });
 
   test('tapping Done again does not show a second ad', () async {
-    final m = (await open({'ads.exports': 2})).read(monetizationProvider.notifier);
+    final m = (await open({'ads.exports': 2}))
+        .read(monetizationProvider.notifier);
     await m.startAds();
     await m.maybeShowInterstitial();
     await m.maybeShowInterstitial();
@@ -94,7 +95,8 @@ void main() {
   });
 
   test('an ad that was not ready is not counted as shown', () async {
-    final m = (await open({'ads.exports': 2})).read(monetizationProvider.notifier);
+    final m = (await open({'ads.exports': 2}))
+        .read(monetizationProvider.notifier);
     await m.startAds();
     ads.available = false;
     await m.maybeShowInterstitial();
@@ -104,7 +106,8 @@ void main() {
   });
 
   test('Pro never starts the ad SDK or shows an ad', () async {
-    final m = (await open({'pro.owned': true})).read(monetizationProvider.notifier);
+    final m = (await open({'pro.owned': true}))
+        .read(monetizationProvider.notifier);
     await m.startAds();
     await exportSix(m);
     expect((ads.starts, ads.shown), (0, 0));
@@ -129,10 +132,14 @@ void main() {
 
   test('cancelling returns to free, and never removes Pro', () async {
     final c = await open({});
-    store.out..add(StoreEvent.pending)..add(StoreEvent.canceled);
+    store.out
+      ..add(StoreEvent.pending)
+      ..add(StoreEvent.canceled);
     await pumpEventQueue();
     expect(c.read(monetizationProvider).status, ProStatus.free);
-    store.out..add(StoreEvent.owned)..add(StoreEvent.failed);
+    store.out
+      ..add(StoreEvent.owned)
+      ..add(StoreEvent.failed);
     await pumpEventQueue();
     expect(c.read(monetizationProvider).isPro, isTrue);
   });
