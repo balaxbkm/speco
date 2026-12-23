@@ -5,6 +5,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:speco/core/platform/gateways.dart';
 import 'package:speco/features/editor/data/image_source.dart';
 import 'package:speco/features/editor/domain/crop.dart';
 import 'package:speco/features/settings/presentation/settings_screen.dart';
@@ -78,5 +79,20 @@ void main() {
       File('pubspec.yaml').readAsStringSync(),
       contains('version: $appVersion+'),
     );
+  });
+
+  test('transparent paper stays white in a merged PDF', () {
+    // Android draws PDF pages on a transparent background.
+    const w = 32, h = 32;
+    final rgba = Uint8List(w * h * 4);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < 16; x++) {
+        rgba[(y * w + x) * 4 + 3] = 255; // Black ink on the left half.
+      }
+    }
+    final out = img.decodeJpg(encodeWorkingJpeg(rgba, w, h))!;
+    expect(out.getPixel(4, 16).r, lessThan(20), reason: 'ink');
+    expect(out.getPixel(28, 16).r, greaterThan(235), reason: 'paper');
+    expect(rgba[3], 255, reason: 'the input is not changed');
   });
 }

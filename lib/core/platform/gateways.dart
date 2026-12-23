@@ -155,14 +155,20 @@ class PhoneMedia implements MediaGateway {
 }
 
 /// Encodes a page picture as a high-quality working copy.
-Uint8List encodeWorkingJpeg(Uint8List rgba, int width, int height) =>
-    img.encodeJpg(
-      img.Image.fromBytes(
-        width: width,
-        height: height,
-        bytes: rgba.buffer,
-        bytesOffset: rgba.offsetInBytes,
-        numChannels: 4,
-      ).convert(numChannels: 3),
-      quality: 92,
-    );
+///
+/// Android draws PDF pages on a transparent background, and PNGs can be
+/// transparent too, so the page is laid on white. [rgba] is premultiplied.
+Uint8List encodeWorkingJpeg(Uint8List rgba, int width, int height) {
+  final rgb = Uint8List(width * height * 3);
+  for (var i = 0, o = 0; o < rgb.length; i += 4) {
+    final paper = 255 - rgba[i + 3];
+    for (var c = 0; c < 3; c++) {
+      final v = rgba[i + c] + paper;
+      rgb[o++] = v > 255 ? 255 : v;
+    }
+  }
+  return img.encodeJpg(
+    img.Image.fromBytes(width: width, height: height, bytes: rgb.buffer),
+    quality: 92,
+  );
+}
