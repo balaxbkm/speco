@@ -41,11 +41,16 @@ Approving the spec accepts the recommendation in each row.
 
 ### 1.1 Direction
 
-Speco should feel like a measuring instrument for a form. The user is anxious, on a budget phone, often near a deadline, and has one question: *will the portal accept this?*
+**Revision 2: warm paper and deep green**, taken from the reference screens you supplied. It replaces the blue and violet theme.
 
-- **Colour:** ballpoint blue on white, the pen and paper of an exam form. Stamp-pad violet is reserved for things the user changed (overrides, custom presets) and for Pro.
-- **Signature element:** the **KB Ruler**, a ticked scale with the allowed window marked and a needle at the current size. It appears in the editor, the result and the PDF merger, always drawn the same way.
-- **Restraint elsewhere:** white surfaces, hairline borders, almost no shadow. Green, amber and crimson appear only as validation.
+Previews: [light, part 1](previews/light-1.png) · [light, part 2](previews/light-2.png) · [dark](previews/dark.png). Where a preview and a wireframe in section 3 differ in styling, the preview wins. Wording, order of steps and behaviour in section 3 still apply. The preset detail is still a bottom sheet; the preview shows it at full height.
+
+- **Colour:** warm off-white page, white cards with a fine beige border, deep green for actions, near-black ink for text.
+- **Hero card:** one solid green card per screen at most, for the most important fact: the offline promise on Home, the final KB value on a passing result. A failing result uses a white card with red figures, never green.
+- **Ink means yours:** solid ink marks edited limits, custom presets and Pro. It replaces violet. Edited values also carry the word "Edited".
+- **Green does two jobs:** it is both the action colour and the pass colour. A pass therefore always has a check icon and the words "Portal Ready".
+- **Signature element:** the **KB Ruler**, unchanged in behaviour.
+- **Not copied from the reference:** the bottom tab bar. Speco has one main job, and AdMob discourages banners beside navigation. The floating add button is also left out, since each screen has one clear bottom action.
 
 ### 1.2 Colour
 
@@ -53,28 +58,35 @@ Every text pair below measures at least 4.5:1, and `outline` at least 3:1, on ev
 
 | Token (`color/…`) | Light | Dark | Use |
 |---|---|---|---|
-| `surface/base` | `#FFFFFF` | `#0E121C` | Screen background |
-| `surface/low` | `#F5F7FB` | `#141926` | Cards, grouped rows |
-| `surface/container` | `#ECF0F7` | `#1A2030` | Search field, input fill, crop stage surround |
-| `surface/high` | `#E2E8F2` | `#232A3C` | Sheets in dark, pressed rows, skeletons |
-| `on/surface` | `#12182B` | `#E6EAF4` | Primary text |
-| `on/surface-variant` | `#4A5369` | `#B3BBCF` | Secondary text, idle icons |
-| `outline/default` | `#737C92` | `#858EA5` | Input borders, ruler ticks |
-| `outline/hairline` | `#D3D9E4` | `#343C50` | Decorative 1dp borders and dividers only |
-| `primary/default` · `on` | `#1B3FA0` · `#FFFFFF` | `#AFC4FF` · `#0A2463` | Main actions, selection, focus |
-| `primary/container` · `on` | `#DCE5FF` · `#0B1F5C` | `#254587` · `#DCE5FF` | Selected card, tonal button |
-| `custom/default` · `on` | `#6A3D8F` · `#FFFFFF` | `#DDB8F7` · `#411A5E` | Overrides, custom presets, Pro |
-| `custom/container` · `on` | `#F1E4FA` · `#2F0F47` | `#56307A` · `#F3E2FF` | Same, as a fill |
+| `surface/base` | `#F7F5F0` | `#121815` | Screen background |
+| `surface/low` | `#FFFFFF` | `#1B2320` | Cards, search, inputs |
+| `surface/container` | `#EFEDE6` | `#26302B` | Pills, thumbnails, icon tiles |
+| `surface/high` | `#ECEAE3` | `#2D3833` | Segmented control track, pressed rows |
+| `surface/sheet` | `#F7F5F0` | `#1B2320` | Bottom sheets, dialogs |
+| `surface/bar` | `#FFFFFF` | `#1B2320` | Sticky action bar, ad slot |
+| `on/surface` | `#1F2A24` | `#F1EFE9` | Primary text |
+| `on/surface-variant` | `#5F645E` | `#AEB6B0` | Secondary text, idle icons |
+| `outline/default` | `#7F837B` | `#7F8A83` | Input borders, ruler ticks |
+| `outline/hairline` | `#E5E2DA` | `#354039` | Card borders and dividers only |
+| `primary/default` · `on` | `#1F6B4F` · `#FFFFFF` | `#7CCBA7` · `#06281A` | Main actions, selected chip, links |
+| `primary/container` · `on` | `#E7F1EC` · `#1F6B4F` | `#1D4434` · `#BFE8D4` | Icon circles, tonal button |
+| `custom/default` · `on` | `#1F2A24` · `#FFFFFF` | `#F1EFE9` · `#1F2A24` | Edited pill, custom tag, edited field border |
+| `custom/container` · `on` | `#1F2A24` · `#FFFFFF` | `#35413B` · `#FFFFFF` | Pro card |
+| `hero/default` · `on` · `on-variant` | `#1F6B4F` · `#FFFFFF` · `#CFE6DB` | same | Hero card |
+
+Sampled directly from the reference: `#F7F5F0`, `#FFFFFF`, `#EFEDE6`, `#ECEAE3`, `#E5E2DA`, `#1F2A24`, `#1F6B4F`, `#E7F1EC`, `#FBEBD0`, `#B42318`. The dark theme is new, because the reference has none.
+
+Two reference colours were darkened so small text stays readable: amber text `#B7791F` measured 3.10:1 on its pill, and grey text `#6B6F69` measured 4.25:1 on the segmented track. Both need 4.5:1.
 
 **Validation colours**
 
 | State | Token | Light: solid · container · on-container | Dark: solid · container · on-container | Icon |
 |---|---|---|---|---|
-| Portal Ready | `state/ready` | `#12713F` · `#D6F2E0` · `#06391D` | `#6FD89A` · `#0E4527` · `#BDF3D0` | `check_circle` |
-| Near Limit | `state/near` | `#8A5200` · `#FFE9C2` · `#4A2B00` | `#F5BC5C` · `#573600` · `#FFE2AE` | `warning` |
-| Over / Under KB | `state/over` | `#B3152F` · `#FFDDE0` · `#55000F` | `#FF9AA5` · `#7C1228` · `#FFDADD` | `error` |
+| Portal Ready | `state/ready` | `#1F6B4F` · `#E7F1EC` · `#1F6B4F` | `#7CCBA7` · `#1D4434` · `#BFE8D4` | `check_circle` |
+| Near Limit | `state/near` | `#8A5A12` · `#FBEBD0` · `#7A4D0B` | `#EBB765` · `#4C3510` · `#FBE0B0` | `warning` |
+| Over / Under KB | `state/over` | `#B42318` · `#FBE4E1` · `#8F1A11` | `#FF9A8F` · `#5E1B14` · `#FFD9D4` | `error` |
 
-Text on a solid state colour: white in light. In dark, `#003919` (ready), `#432700` (near), `#5F0014` (over).
+Text on a solid state colour: white in light. In dark, `#06281A` (ready), `#3A2500` (near), `#4F0A04` (over).
 
 State rules:
 
@@ -90,29 +102,29 @@ State rules:
 |---|---|---|---|
 | 0 | No shadow, no border | same | Page |
 | 1 | `surface/low` + 1dp hairline | same | Cards, rows |
-| 2 | `surface/base` + shadow `0 2 8 #12182B` at 10% | `surface/container` + hairline | Sticky action bar, dragged PDF page |
-| 3 | `surface/base` + shadow `0 8 28 #12182B` at 18% | `surface/high` + hairline | Bottom sheets, dialogs |
+| 2 | `surface/bar` + top hairline; dragged page adds shadow `0 2 8 #1F2A24` at 10% | `surface/bar` + hairline | Sticky action bar, dragged PDF page |
+| 3 | `surface/sheet` + shadow `0 8 28 #1F2A24` at 18% | `surface/sheet` + hairline | Bottom sheets, dialogs |
 
-Scrim: `#0A0E18` at 48% (light), 64% (dark). Crop mask: `#0A0E18` at 60% in both.
+Scrim: `#0D1210` at 48% (light), 64% (dark). Crop mask: `#0D1210` at 60% in both.
 
 ### 1.4 Typography
 
-**Anek** (Google Fonts, OFL), bundled in the app. It has matched Latin, Devanagari and Tamil families, so Hindi and Tamil will look designed rather than substituted. Bundle Anek Latin now and add the other two with those translations.
+**Inter** (OFL), bundled in the app and matched to the reference. Inter has no Devanagari or Tamil, so Hindi and Tamil use Noto Sans Devanagari and Noto Sans Tamil when those translations are added.
 
-> Font files checked: `tnum` is present in all three families but **off by default**, so every numeric style must turn it on. Anek has no `→` glyph, so "before → after" always uses the `arrow_forward` icon.
+> Turn on `tnum` for every numeric style. Turn off `calt` for file names: Inter otherwise draws the `x` in `200x230` as `×`, which misstates the real file name.
 
 | Style | Size / line | Weight | Tracking | tnum | Use |
 |---|---|---|---|---|---|
-| `display/readout` | 40 / 44 | 600 | −0.5 | **on** | Live KB value |
-| `headline/screen` | 26 / 32 | 700 | −0.2 | – | Screen and sheet titles |
-| `title/section` | 19 / 24 | 600 | 0 | – | Section headings |
-| `title/card` | 17 / 22 | 600 | 0 | – | Card titles, app bar |
-| `body/default` | 16 / 24 | 400 | 0 | – | Body, inputs |
-| `body/small` | 14 / 20 | 400 | 0 | – | Secondary text, disclaimers |
-| `label/button` | 16 / 20 | 600 | 0.1 | – | Buttons |
-| `label/small` | 13 / 16 | 500 | 0.1 | – | Tags, captions |
-| `numeric/pill` | 14 / 20 | 600 | 0 | **on** | Pixels, KB, DPI, ratios |
-| `numeric/input` | 18 / 24 | 500 | 0 | **on** | Override fields |
+| `display/readout` | 36 / 44 | 700 | −0.6 | **on** | Live KB value |
+| `headline/screen` | 25 / 32 | 700 | −0.5 | – | Screen and sheet titles |
+| `title/section` | 16 / 22 | 600 | 0 | – | Section headings |
+| `title/card` | 15 / 21 | 500 | 0 | – | Card titles, app bar |
+| `body/default` | 15 / 21 | 400 | 0 | – | Body, inputs |
+| `body/small` | 13 / 18 | 400 | 0 | – | Secondary text, disclaimers |
+| `label/button` | 16 / 20 | 600 | 0 | – | Buttons |
+| `label/small` | 13 / 17 | 500 | 0 | – | Tags, captions |
+| `numeric/pill` | 12.5 / 18 | 600 | 0 | **on** | Pixels, KB, DPI, ratios |
+| `numeric/input` | 17 / 22 | 500 | 0 | **on** | Override fields |
 
 - Text scales to 200%. The readout stops at 130% because it is already large.
 - KB shows one decimal in live readouts (`45.5 KB`) and none in rules (`20–50 KB`). Use `×` for dimensions, `–` for ranges and `:` for ratios.
@@ -123,10 +135,10 @@ Scrim: `#0A0E18` at 48% (light), 64% (dark). Crop mask: `#0A0E18` at 60% in both
 | Group | Tokens |
 |---|---|
 | Spacing | `4 8 12 16 20 24 32 40 56` |
-| Screen margin | 16 compact, 24 medium, 32 expanded |
-| Radius | `4` ruler and thumbnails · `8` pills and inputs · `12` cards · `14` buttons · `24` sheet top corners · `full` toggles |
+| Screen margin | 20 compact, 24 medium, 32 expanded |
+| Radius | `4` ruler · `10` icon tiles · `12` search, inputs, segmented control, spec pills · `14` cards and buttons · `18` hero card · `24` sheet top corners · `full` chips, icon circles, toggles |
 | Stroke | `1` hairline · `1.5` input and selected card · `2` crop frame and focus ring · `4` crop corner brackets |
-| Touch | 48×48 minimum, 8 between targets. Main button height 56. Crop handles draw at 24 with a 48 hit area |
+| Touch | 48×48 minimum, 8 between targets. Main button height 52. Ruler − / + circles draw at 40 with a 48 hit area. Crop handles draw at 24 with a 48 hit area |
 | Icons | Material Symbols Rounded, 24, weight 400. Filled only for selected and state icons |
 
 ### 1.6 Motion
@@ -143,9 +155,9 @@ The needle and the KB value move together as compression converges on a size. Th
 
 | Class | Width | Columns / gutter | Behaviour |
 |---|---|---|---|
-| Small | under 360 | 4 / 12 | Quick tools stay 2×2, pills wrap, side-by-side buttons stack |
+| Small | under 360 | 4 / 12 | Quick tools become 2×2, pills wrap, side-by-side buttons stack |
 | Compact | 360–599 | 4 / 16 | Reference layout |
-| Medium | 600–839 | 8 / 24 | Quick tools 4×1, presets in 2 columns, sheets at most 560 wide |
+| Medium | 600–839 | 8 / 24 | Quick tools stay 4×1, presets in 2 columns, sheets at most 560 wide |
 | Expanded | 840 and up | 12 / 24 | Editor in two panes: stage 7 columns, controls 5. Content at most 1080 wide |
 
 Landscape phones (height under 480) use the two-pane editor. Reference frames: Android 360×800, iOS 393×852, tablet 800×1280.
@@ -172,10 +184,10 @@ Variants use Figma `Property=Value` naming. Unless noted, components also have `
 | `Status` | `Default` `Selected` `Custom` `Overridden` |
 | `Tag` | `None` `LivePhoto` `CheckNotice` |
 
-- Vertical auto-layout, padding 16, gap 8, radius 12, elevation 1. Fill width, minimum height 88.
+- Vertical auto-layout, padding 14, gap 8, radius 14, elevation 1. The chevron sits on the title row so pills use the full width. Fill width, minimum height 88.
 - **Selected:** `primary/container` fill, 1.5 primary border, check icon replaces the chevron.
-- **Custom:** violet "Custom" tag. An overflow menu replaces the chevron.
-- **Overridden:** violet "Edited" tag, and the changed pill turns violet. Unchanged pills stay neutral, so the difference is visible at a glance.
+- **Custom:** ink "Custom" tag. An overflow menu replaces the chevron.
+- **Overridden:** "Edited" label, and the changed pill turns solid ink. Unchanged pills stay neutral, so the difference is visible at a glance.
 - **LivePhoto:** neutral tag "Portal takes photo live". **CheckNotice:** amber tag "Check notice".
 
 `ExamCard` is the exam-level sibling: exam name, bodies covered and document count ("5 documents").
@@ -188,7 +200,7 @@ Variants use Figma `Property=Value` naming. Unless noted, components also have `
 | `Tone` | `Neutral` `Overridden` `Pass` `Near` `Fail` |
 | `Form` | `Exact` `Range` `MaxOnly` |
 
-Height 28, padding 10 horizontal, radius 8, `numeric/pill`. Examples: `200×230 px`, `350–1000 px`, `20–50 KB`, `Max 300 KB`, `JPEG`, `200 DPI`. Not tappable. DPI is labelled "DPI tag" in detail views, because it does not change pixels.
+Height 24, padding 9 horizontal, radius 12, `numeric/pill`. Examples: `200×230 px`, `350–1000 px`, `20–50 KB`, `Max 300 KB`, `JPEG`, `200 DPI`. Not tappable. DPI is labelled "DPI tag" in detail views, because it does not change pixels.
 
 ### 2.3 `ValidationChecklist`
 
@@ -230,7 +242,7 @@ Height 28, padding 10 horizontal, radius 8, `numeric/pill`. Examples: `200×230 
 ### 2.6 `PrivacyShieldBadge`
 
 - `Size=Full|Compact`. Shield icon plus **"100% Offline • Files never leave your phone."**
-- Full: `primary/container` strip, radius 12, at least 48 high. Compact: icon and text with no fill, used on the editor.
+- Full: green hero card on Home, radius 18. Compact: icon and text with no fill, used on the editor.
 - Tap opens the privacy sheet: *"All resizing, cleaning and PDF work happens on this phone. The free version uses the internet only to load ads. Your photos, signatures and documents are never sent."* Pro users see: *"Speco Pro loads no ads."*
 
 ### 2.7 `AdSlotPlaceholder`
@@ -248,11 +260,11 @@ Banners appear on Home and the Preset List only.
 
 | Component | Variants and notes |
 |---|---|
-| `Button` | `Primary` `Tonal` `Outlined` `Text` `Destructive`; `Loading`; height 56 or 48 |
+| `Button` | `Primary` `Tonal` `Outlined` `Text` `Destructive`; `Loading`; height 52 or 44 |
 | `ActionBar` | Sticky bottom, 1–2 buttons, elevation 2, respects the safe area |
-| `QuickToolTile` | Four tools, height 96, icon 28 above label |
-| `SearchField` | `Empty` `Typing` `NoResults`, height 56 |
-| `OverrideField` | Label, value, unit, violet dot when changed, inline error |
+| `QuickToolTile` | Four tools in one row: 56 tinted circle, icon 26, label below. Wraps to 2×2 at large text sizes |
+| `SearchField` | `Empty` `Typing` `NoResults`, height 48 |
+| `OverrideField` | Label, value, unit, ink border when changed, inline error |
 | `UnitSwitch` | Segmented `px · cm · mm` |
 | `DisclaimerBanner` | `Full` `Footer`. Neutral fill with info icon, never red, not dismissible |
 | `ToggleRow` | Title, helper line, switch. The whole row is the target |
@@ -294,7 +306,7 @@ Reference width 360. Numbers in the margin are dp. Every screen exists in light 
 │ Recent exports                 See all │
 │ [▣ 45.5 KB] [▣ 17.2 KB] [▤ 268 KB]  →  │ 112 horizontal scroll
 │ ┌────────────────────────────────────┐ │
-│ │ Remove Ads Forever     One payment │ │ 72  violet hairline
+│ │ Remove Ads Forever     One payment │ │ 72  ink card
 │ └────────────────────────────────────┘ │
 │ ────────────────────────────────────── │ hairline + 8 buffer
 │ [        adaptive banner ad          ] │ anchored
@@ -382,7 +394,7 @@ Modal sheet: opens at 90% height, drag to dismiss, content scrolls and the actio
 | Max KB 2–10,240 | "Use a limit between 2 and 10,240 KB." |
 | cm or mm converts using DPI | Live helper: "= 276×354 px at 200 DPI" |
 
-- Overrides apply to this export only. **Save as my preset** keeps them, subject to D1. Reset clears all changes and the violet marks.
+- Overrides apply to this export only. **Save as my preset** keeps them, subject to D1. Reset clears all changes and the ink marks.
 - Camera and Gallery are disabled while a field has an error.
 - For PDF presets, the actions become **Add pages**, and dimensions become the page size.
 - **Camera permission denied:** the sheet stays open with "Camera access is off. Use Gallery, or allow it in Settings."
@@ -536,7 +548,7 @@ Same frame, with these differences:
 ┌────────────────────────────────────────┐
 │ ←  Settings                            │
 │ ┌────────────────────────────────────┐ │
-│ │ Remove Ads Forever                 │ │ violet container
+│ │ Remove Ads Forever                 │ │ ink card
 │ │ No ads, unlimited custom presets   │ │
 │ │ One payment, no subscription       │ │
 │ │ [        Remove ads · ₹—         ] │ │ price from store
@@ -609,7 +621,7 @@ Home ─┬─ exam / search ──► Preset List ──► Detail Sheet ─┬
 | **A. Preset photo** (main) | Home → IBPS → Photo → Gallery → Editor → Create → Save | 5 taps plus picking |
 | **B. Clean signature** | Home → Clean Signature → image → choose preset → Create → Save | 5 taps plus picking |
 | **C. Merge PDF** | Home → Merge → add pages → reorder → Create → Save | 4 taps plus picking |
-| **D. Override** | Detail → Change limits → Max 60 → pill turns violet → Gallery → Result checks against 60 | A + 2 |
+| **D. Override** | Detail → Change limits → Max 60 → pill turns ink → Gallery → Result checks against 60 | A + 2 |
 | **E. Pro** | Home card or Settings → Pro sheet → store → owned; banner and card disappear | – |
 | **F. Recovery** | Result cannot reach max → Change limits → sheet with fields open → recalculates without reselecting the image | – |
 
@@ -628,6 +640,8 @@ Android system back closes the overlay first, then the screen. The editor asks b
 ## 5. Figma structure and handoff
 
 ### 5.0 Figma file status
+
+**The Figma file still shows the old blue theme.** Section 1 and the previews are the source until it can be updated.
 
 File: https://www.figma.com/design/RKYxK9ibXuc925zfRzgyDg (in progress, stopped by the Starter plan's MCP call limit)
 
@@ -670,11 +684,11 @@ Differences from the plan below, caused by the Starter plan or the Plugin API:
 | Element | Direction | Horizontal | Vertical | Notes |
 |---|---|---|---|---|
 | Screen | Vertical | Fixed | Fixed | Body scrolls; ActionBar and AdSlot are fixed outside it |
-| Body | Vertical | Fill | Hug | Padding 16, section gap 24 |
+| Body | Vertical | Fill | Hug | Padding 20, section gap 12 |
 | Card | Vertical | Fill | Hug | Padding 16, gap 8, minimum height set |
 | Pill row | Horizontal, **wrap** | Fill | Hug | Gap 8 / 8 |
 | Checklist row | Horizontal | Fill | Hug, min 48 | Label fills, values hug, tabular figures right-aligned |
-| Quick tools | Grid 2×2 | Fill | Hug | Gap 12; 4×1 from 600 |
+| Quick tools | Grid 4×1 | Fill | Hug | Gap 6; 2×2 under 360 or at large text |
 | Crop stage | Frame | Fill | Fill, min 280 | Absolute children: image, mask, frame, handles |
 | ActionBar | Horizontal | Fill | Hug | Padding 16 plus safe area; main button fills |
 
@@ -696,7 +710,7 @@ The app icon is a separate design task after approval. Sample portraits in frame
 | Topic | Behaviour |
 |---|---|
 | State | `effectiveSpec = preset + overrides`. All screens after the sheet read `effectiveSpec`, never the preset |
-| Marking | Each changed field gets a violet dot and its pill `Tone=Overridden`. Card `Status=Overridden` if any field changed |
+| Marking | Each changed field gets an ink border and its pill `Tone=Overridden`. Card `Status=Overridden` if any field changed |
 | Matching value | Typing the original value back clears the mark |
 | Units | px is stored. cm and mm convert as `round(cm ÷ 2.54 × DPI)`, with 200 DPI if the preset has none |
 | Lifetime | This export only. History stores the effective spec, so Re-export repeats it exactly |
