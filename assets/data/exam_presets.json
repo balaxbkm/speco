@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "note": "Starting values only. Figures come from the product brief and secondary guides, not official notices. Verify every preset against the current notification before release.",
+  "exams": [
+    {
+      "id": "ssc",
+      "name": "SSC",
+      "note": "CGL, CHSL, MTS, GD",
+      "aliases": [
+        "staff selection commission",
+        "cgl",
+        "chsl",
+        "mts",
+        "gd",
+        "constable"
+      ],
+      "presets": [
+        {
+          "id": "ssc-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 472,
+          "height": 157,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 20,
+          "sizeLabel": "6.0×2.0 cm",
+          "checkNotice": true,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        },
+        {
+          "id": "ssc-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 276,
+          "height": 354,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "sizeLabel": "3.5×4.5 cm",
+          "photoCapture": "live",
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upsc",
+      "name": "UPSC",
+      "note": "Civil Services, CDS, NDA",
+      "aliases": [
+        "union public service commission",
+        "ias",
+        "ips",
+        "cse",
+        "civil services",
+        "cds",
+        "nda"
+      ],
+      "presets": [
+        {
+          "id": "upsc-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 600,
+          "height": 600,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 300,
+          "minPx": 350,
+          "maxPx": 1000,
+          "photoCapture": "both",
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "upsc-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 600,
+          "height": 600,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 300,
+          "minPx": 350,
+          "maxPx": 1000,
+          "tips": [
+            "Black ink on white paper",
+            "Sign three times, as the notice shows"
+          ]
+        },
+        {
+          "id": "upsc-photo-id",
+          "document": "Photo ID",
+          "kind": "pdf",
+          "format": "pdf",
+          "pageSize": "a4",
+          "minKb": 0,
+          "maxKb": 300,
+          "tips": [
+            "Keep the whole page in the frame",
+            "Check that small text is readable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibps",
+      "name": "IBPS / SBI",
+      "note": "PO, Clerk",
+      "aliases": [
+        "bank",
+        "banking",
+        "po",
+        "clerk",
+        "rrb po",
+        "institute of banking"
+      ],
+      "presets": [
+        {
+          "id": "ibps-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 200,
+          "height": 230,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "photoCapture": "both",
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "ibps-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 140,
+          "height": 60,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 20,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        },
+        {
+          "id": "ibps-thumb",
+          "document": "Left thumb",
+          "kind": "thumb",
+          "format": "jpeg",
+          "width": 240,
+          "height": 240,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "tips": [
+            "Left thumb, black or blue ink on white paper",
+            "Press once and do not smudge"
+          ]
+        },
+        {
+          "id": "ibps-declaration",
+          "document": "Declaration",
+          "kind": "declaration",
+          "format": "jpeg",
+          "width": 800,
+          "height": 400,
+          "dpi": 200,
+          "minKb": 50,
+          "maxKb": 100,
+          "tips": [
+            "Write it by hand in English",
+            "Black ink on white paper, not in capital letters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nta",
+      "name": "NEET / JEE",
+      "note": "NTA exams",
+      "aliases": [
+        "nta",
+        "neet",
+        "jee",
+        "medical",
+        "engineering",
+        "cuet"
+      ],
+      "presets": [
+        {
+          "id": "nta-photo",
+          "document": "Passport photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 276,
+          "height": 354,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 200,
+          "sizeLabel": "3.5×4.5 cm",
+          "photoCapture": "upload",
+          "suggestStamp": true,
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare",
+            "Add your name and the photo date if the notice asks"
+          ]
+        },
+        {
+          "id": "nta-postcard",
+          "document": "Postcard photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 800,
+          "height": 1200,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 200,
+          "sizeLabel": "4×6 in",
+          "photoCapture": "upload",
+          "suggestStamp": true,
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "nta-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 472,
+          "height": 157,
+          "dpi": 200,
+          "minKb": 4,
+          "maxKb": 30,
+          "checkNotice": true,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        },
+        {
+          "id": "nta-certificate",
+          "document": "Certificate",
+          "kind": "pdf",
+          "format": "pdf",
+          "pageSize": "a4",
+          "minKb": 50,
+          "maxKb": 300,
+          "tips": [
+            "Keep the whole page in the frame",
+            "Check that small text is readable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rrb",
+      "name": "RRB",
+      "note": "Railways: NTPC, ALP, Group D",
+      "aliases": [
+        "railway",
+        "railways",
+        "ntpc",
+        "alp",
+        "group d",
+        "technician"
+      ],
+      "presets": [
+        {
+          "id": "rrb-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 472,
+          "height": 157,
+          "dpi": 200,
+          "minKb": 30,
+          "maxKb": 49,
+          "checkNotice": true,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        },
+        {
+          "id": "rrb-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 276,
+          "height": 354,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "sizeLabel": "3.5×4.5 cm",
+          "photoCapture": "live",
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "rrb-certificate",
+          "document": "Community or education certificate",
+          "kind": "pdf",
+          "format": "pdf",
+          "pageSize": "a4",
+          "minKb": 0,
+          "maxKb": 500,
+          "checkNotice": true,
+          "tips": [
+            "Keep the whole page in the frame",
+            "Check that small text is readable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tnpsc",
+      "name": "TNPSC",
+      "note": "Group 1, 2, 4 and VAO",
+      "aliases": [
+        "tamil nadu",
+        "tn",
+        "group 4",
+        "vao",
+        "state psc"
+      ],
+      "presets": [
+        {
+          "id": "tnpsc-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 276,
+          "height": 354,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "sizeLabel": "3.5×4.5 cm",
+          "photoCapture": "upload",
+          "checkNotice": true,
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "tnpsc-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 472,
+          "height": 157,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 20,
+          "sizeLabel": "6.0×2.0 cm",
+          "checkNotice": true,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "state-psc",
+      "name": "State PSC",
+      "note": "Other state commissions",
+      "aliases": [
+        "psc",
+        "mpsc",
+        "kpsc",
+        "bpsc",
+        "uppsc",
+        "appsc",
+        "tspsc",
+        "wbpsc"
+      ],
+      "presets": [
+        {
+          "id": "psc-photo",
+          "document": "Photo",
+          "kind": "photo",
+          "format": "jpeg",
+          "width": 276,
+          "height": 354,
+          "dpi": 200,
+          "minKb": 20,
+          "maxKb": 50,
+          "sizeLabel": "3.5×4.5 cm",
+          "photoCapture": "upload",
+          "checkNotice": true,
+          "tips": [
+            "Plain, light background",
+            "Face the camera with both ears visible",
+            "No spectacles with glare"
+          ]
+        },
+        {
+          "id": "psc-signature",
+          "document": "Signature",
+          "kind": "signature",
+          "format": "jpeg",
+          "width": 472,
+          "height": 157,
+          "dpi": 200,
+          "minKb": 10,
+          "maxKb": 20,
+          "sizeLabel": "6.0×2.0 cm",
+          "checkNotice": true,
+          "tips": [
+            "Black ink on white paper",
+            "Sign inside the frame, not in capital letters"
+          ]
+        },
+        {
+          "id": "psc-certificate",
+          "document": "Community or education certificate",
+          "kind": "pdf",
+          "format": "pdf",
+          "pageSize": "a4",
+          "minKb": 0,
+          "maxKb": 500,
+          "checkNotice": true,
+          "tips": [
+            "Keep the whole page in the frame",
+            "Check that small text is readable"
+          ]
+        }
+      ]
+    }
+  ]
+}
