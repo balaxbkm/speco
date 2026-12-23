@@ -21,6 +21,12 @@ class FakeMedia implements MediaGateway {
   FakeMedia(this.root);
   final Directory root;
   Uint8List? next;
+
+  /// A photo taken while Android had closed the app.
+  Uint8List? lost;
+
+  /// Leaves the camera open for good, as if the app was closed behind it.
+  bool stuck = false;
   List<Uint8List> many = [];
   MediaFailure? fail;
   final saved = <String, int>{}, shared = <String>[];
@@ -37,6 +43,7 @@ class FakeMedia implements MediaGateway {
     if (camera && fail == MediaFailure.cameraDenied) {
       throw const MediaException(MediaFailure.cameraDenied);
     }
+    if (stuck) return Completer<Uint8List?>().future;
     return next;
   }
 
@@ -45,7 +52,7 @@ class FakeMedia implements MediaGateway {
   @override
   Future<List<Uint8List>> pickPdfs() async => many;
   @override
-  Future<Uint8List?> recoverLostImage() async => null;
+  Future<Uint8List?> recoverLostImage() async => lost;
   @override
   Stream<({Uint8List rgba, int width, int height})> pdfPages(
     Uint8List _,
@@ -119,6 +126,7 @@ class Harness {
   Harness(this.tester);
   final WidgetTester tester;
   late FakeMedia media;
+  late SharedPreferences prefs;
   final ads = FakeAds(), store = FakeStore();
   final _boundary = GlobalKey();
 
@@ -130,6 +138,7 @@ class Harness {
     bool dark = false,
     Map<String, Object> saved = const {},
     ImageProcessorService? processor,
+    Uint8List? lost,
   }) async {
     if (!_fonts) {
       _fonts = true;
@@ -160,12 +169,12 @@ class Harness {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     final root = Directory.systemTemp.createTempSync('speco_test');
     addTearDown(() => root.deleteSync(recursive: true));
-    media = FakeMedia(root);
+    media = FakeMedia(root)..lost = lost;
     SharedPreferences.setMockInitialValues({
       'settings.theme': dark ? 'dark' : 'light',
       ...saved,
     });
-    final prefs = await SharedPreferences.getInstance();
+    prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

@@ -466,6 +466,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('k2: closed behind the camera, the job continues', (
+    tester,
+  ) async {
+    final h = Harness(tester);
+    await h.start();
+    h.media.stuck = true;
+    await h.tapText('IBPS / SBI');
+    await h.tap(find.text('140×60 px').first);
+    await h.tapText('Camera');
+    final kept = {for (final k in h.prefs.getKeys()) k: h.prefs.get(k)!};
+    await tester.pumpWidget(const SizedBox());
+
+    final again = Harness(tester);
+    await again.start(saved: kept, lost: await h.signature());
+    await again.waitFor(find.text('Portal Ready'));
+    expect(find.text('IBPS signature'), findsOneWidget);
+    expect(find.text('140×60 px, locked'), findsOneWidget);
+    expect(again.prefs.getKeys().where((k) => k.contains('pending')), isEmpty);
+  });
+
   testWidgets('l: sideways phone', (tester) async {
     final h = Harness(tester);
     await h.start(size: const Size(800, 360));

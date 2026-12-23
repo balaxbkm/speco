@@ -2,12 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/platform/gateways.dart';
 import '../../../core/theme/speco_icons.dart';
 import '../../../core/theme/speco_theme.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/components.dart';
-import '../../editor/application/editor_controller.dart';
 import '../../editor/presentation/start_editor.dart';
 import '../../history/application/history.dart';
 import '../../history/presentation/history_screen.dart';
@@ -35,10 +33,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Future<void> _afterFirstFrame() async {
     ref.read(monetizationProvider.notifier).startAds();
     try {
-      final lost = await ref.read(mediaProvider).recoverLostImage();
-      if (lost == null || !mounted) return;
-      await ref.read(editorProvider.notifier).open(lost);
-      if (mounted) context.push('/editor');
+      if (await recoverIntoEditor(ref) && mounted) context.push('/editor');
     } catch (_) {
       // Nothing to recover.
     }
