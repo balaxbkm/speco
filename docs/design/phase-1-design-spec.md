@@ -21,7 +21,7 @@ Exam figures below come from coaching and tool sites, not from the official noti
 | F4 | **UPSC gives a range (350–1000 px), not one size.** | The model and `SpecPill` support ranges. The default output is 600×600 px. |
 | F5 | **"KB" is ambiguous:** some portals count 1,000 bytes, others 1,024. A 50.0 KB file can pass one and fail the other. | The engine targets the window that satisfies both: at least `min × 1024` bytes and at most `max × 1000` bytes. |
 | F6 | **AdMob discourages banners beside navigation or action buttons**, because of accidental taps. | No bottom navigation bar. Home is the hub, and the banner sits alone at the bottom with a divider and an 8dp buffer. |
-| F7 | **The free tier needs internet permission for ads**, so "100% Offline" can be challenged even though files never leave the phone. | Your badge copy stays. Tapping it opens a sheet that states the ad exception plainly. Pro never starts the ad SDK. |
+| F7 | **The free tier uses the internet to load ads**, so "100% Offline" is not true. | Removed at your request. The app never says "100% Offline", in the UI or the store listing. The claim is now "Your files stay on this phone", and tapping it opens a sheet that explains the ad exception |
 
 ### 0.2 Decisions that need your approval
 
@@ -46,7 +46,7 @@ Approving the spec accepts the recommendation in each row.
 Previews: [light, part 1](previews/light-1.png) · [light, part 2](previews/light-2.png) · [dark](previews/dark.png). Where a preview and a wireframe in section 3 differ in styling, the preview wins. Wording, order of steps and behaviour in section 3 still apply. The preset detail is still a bottom sheet; the preview shows it at full height.
 
 - **Colour:** warm off-white page, white cards with a fine beige border, deep green for actions, near-black ink for text.
-- **Hero card:** one solid green card per screen at most, for the most important fact: the offline promise on Home, the final KB value on a passing result. A failing result uses a white card with red figures, never green.
+- **Hero card:** one solid green card per screen at most, for the most important fact: the privacy promise on Home, the final KB value on a passing result. A failing result uses a white card with red figures, never green.
 - **Ink means yours:** solid ink marks edited limits, custom presets and Pro. It replaces violet. Edited values also carry the word "Edited".
 - **Green does two jobs:** it is both the action colour and the pass colour. A pass therefore always has a check icon and the words "Portal Ready".
 - **Signature element:** the **KB Ruler**, unchanged in behaviour.
@@ -241,7 +241,7 @@ Height 24, padding 9 horizontal, radius 12, `numeric/pill`. Examples: `200×230 
 
 ### 2.6 `PrivacyShieldBadge`
 
-- `Size=Full|Compact`. Shield icon plus **"100% Offline • Files never leave your phone."**
+- `Size=Full|Compact`. Shield icon plus **"Your files stay on this phone."** The Home card adds "Photos and PDFs are never uploaded". Never use "100% Offline"
 - Full: green hero card on Home, radius 18. Compact: icon and text with no fill, used on the editor.
 - Tap opens the privacy sheet: *"All resizing, cleaning and PDF work happens on this phone. The free version uses the internet only to load ads. Your photos, signatures and documents are never sent."* Pro users see: *"Speco Pro loads no ads."*
 
@@ -287,8 +287,8 @@ Reference width 360. Numbers in the margin are dp. Every screen exists in light 
 │ ┌────────────────────────────────────┐ │
 │ │ ⌕  Search SSC, UPSC, IBPS...       │ │ 56
 │ └────────────────────────────────────┘ │
-│ ⛨ 100% Offline • Files never leave     │ 48+
-│   your phone.                          │
+│ ⛨ Your files stay on this phone.       │ 48+
+│   Photos and PDFs are never uploaded.  │
 │ ┌────────────────┐ ┌─────────────────┐ │
 │ │ ▧ Resize Photo │ │ ✎ Clean         │ │ 96
 │ │                │ │   Signature     │ │
@@ -641,7 +641,7 @@ Android system back closes the overlay first, then the screen. The editor asks b
 
 ### 5.0 Figma file status
 
-**The Figma file still shows the old blue theme.** Section 1 and the previews are the source until it can be updated.
+**The Figma file still shows the old blue theme and the removed "100% Offline" text.** Section 1 and the previews are the source until it can be updated.
 
 File: https://www.figma.com/design/RKYxK9ibXuc925zfRzgyDg (in progress, stopped by the Starter plan's MCP call limit)
 
