@@ -103,7 +103,7 @@ class MergeController extends Notifier<MergeState> {
   /// Returns how many images could not be read.
   Future<int> addImages(List<Uint8List> files) async {
     var bad = 0;
-    final job = _job;
+    final job = _job, before = state.pages;
     state = state.copyWith(adding: true);
     try {
       for (final f in files) {
@@ -120,14 +120,15 @@ class MergeController extends Notifier<MergeState> {
     } finally {
       if (job == _job) state = state.copyWith(adding: false);
     }
-    _schedule();
+    // A file that could not be read changes nothing.
+    if (!identical(before, state.pages)) _schedule();
     return bad;
   }
 
   /// Returns how many PDFs could not be read.
   Future<int> addPdfs(List<Uint8List> files) async {
     var bad = 0;
-    final job = _job;
+    final job = _job, before = state.pages;
     state = state.copyWith(adding: true);
     try {
       for (final f in files) {
@@ -152,7 +153,8 @@ class MergeController extends Notifier<MergeState> {
     } finally {
       if (job == _job) state = state.copyWith(adding: false);
     }
-    _schedule();
+    // A file that could not be read changes nothing.
+    if (!identical(before, state.pages)) _schedule();
     return bad;
   }
 

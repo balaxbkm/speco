@@ -281,6 +281,25 @@ void main() {
     expect(find.text('Add pages'), findsOneWidget);
   });
 
+  testWidgets('g2: a bad PDF is explained and keeps the finished one', (
+    tester,
+  ) async {
+    final h = Harness(tester);
+    await h.start();
+    await h.tapText('Merge to PDF');
+    h.media.many = [await h.portrait()];
+    await h.tapText('Add pages');
+    await h.tapText('Photos or scans');
+    await h.waitFor(find.text('Portal Ready'));
+    h.media.many = [Uint8List.fromList('%PDF-1.4 broken'.codeUnits)];
+    await h.tapText('Add pages');
+    await h.tapText('PDF files');
+    expect(find.textContaining("Can't open this PDF"), findsOneWidget);
+    // Nothing was added, so there is nothing to work out again.
+    expect(find.text('Working'), findsNothing);
+    expect(_enabled(tester, 'Create PDF, 1 page'), isTrue);
+  });
+
   testWidgets('g: a failure never offers the old file', (tester) async {
     final h = Harness(tester);
     final p = _Flaky();
