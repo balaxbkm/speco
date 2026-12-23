@@ -627,6 +627,27 @@ Android system back closes the overlay first, then the screen. The editor asks b
 
 ## 5. Figma structure and handoff
 
+### 5.0 Figma file status
+
+File: https://www.figma.com/design/RKYxK9ibXuc925zfRzgyDg (in progress, stopped by the Starter plan's MCP call limit)
+
+| Part | Status |
+|---|---|
+| Variables, text styles, effect styles | Done. 34 colours each for light and dark, plus space, radius, size and motion |
+| `02_Components` | Done. 33 icons, all components in section 2, illustrated sample artwork |
+| `03_Flows_Light` | Done. 28 screens, flows A-G. Not wired yet |
+| `04_Flows_Dark` | **Unfinished, do not review.** Screens are cloned, but nested layers still use light colours, so much of the text is unreadable |
+| Prototype links | Not started |
+| `00_Cover`, `01_Tokens`, `05_Dev_Handoff` | Not started. Sections 1 and 5 of this document hold the content |
+
+Differences from the plan below, caused by the Starter plan or the Plugin API:
+
+- The file has 3 pages (the plan's maximum), so some planned pages are sections on a shared page.
+- Colour is two collections, `color/light` and `color/dark`, with identical names, because Starter allows one mode per collection.
+- Icons are Material Icons Rounded, not Material Symbols.
+- Tabular figures must be switched on by hand in `display/readout`, `numeric/pill` and `numeric/input`.
+- Flow G (My presets, History, Privacy) was added.
+
 ### 5.1 Pages
 
 | Page | Contents |
