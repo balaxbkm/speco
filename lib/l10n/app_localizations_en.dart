@@ -303,12 +303,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String matchesPreset(String preset, String range) {
-    return 'Matches the $preset preset, $range KB';
+    return 'Matches the $preset preset, $range';
   }
 
   @override
   String matchesEdited(String range) {
-    return 'Matches your edited limits, $range KB';
+    return 'Fits the limits you chose, $range';
   }
 
   @override
@@ -749,4 +749,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ad => 'Ad';
+
+  @override
+  String get leaveTitle => 'Leave without saving?';
+
+  @override
+  String get leaveBody => 'This file isn\'t saved or shared yet.';
+
+  @override
+  String get leave => 'Leave';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get discardPdfTitle => 'Discard this PDF?';
+
+  @override
+  String get discardPdfBody => 'The pages you added will be removed.';
+
+  @override
+  String get checkingStore => 'Checking your purchases';
 }

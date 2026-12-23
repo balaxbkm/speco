@@ -206,14 +206,18 @@ class _PresetFormScreenState extends ConsumerState<PresetFormScreen> {
         const SizedBox(height: 8),
         SectionTitle(pdf ? l.pageSize : l.dimensions),
         LimitsForm(_limits, markEdits: false),
-        if (_tried && !_limits.complete)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              l.required,
-              style: SpecoText.small.copyWith(color: context.colors.over),
-            ),
-          ),
+        ListenableBuilder(
+          listenable: _limits,
+          builder: (context, _) => !_tried || _limits.complete
+              ? const SizedBox()
+              : Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    l.required,
+                    style: SpecoText.small.copyWith(color: context.colors.over),
+                  ),
+                ),
+        ),
         if (!pdf) ...[
           const SizedBox(height: 8),
           SectionTitle(l.format),

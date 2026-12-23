@@ -126,7 +126,7 @@
   "underLimit": "Under minimum",
   "readyTitle": "Ready to upload",
   "notReadyTitle": "Not ready yet",
-  "matchesPreset": "Matches the {preset} preset, {range} KB",
+  "matchesPreset": "Matches the {preset} preset, {range}",
   "@matchesPreset": {
     "placeholders": {
       "preset": {
@@ -137,7 +137,7 @@
       }
     }
   },
-  "matchesEdited": "Matches your edited limits, {range} KB",
+  "matchesEdited": "Fits the limits you chose, {range}",
   "@matchesEdited": {
     "placeholders": {
       "range": {
@@ -446,5 +446,12 @@
       }
     }
   },
-  "ad": "Ad"
+  "ad": "Ad",
+  "leaveTitle": "Leave without saving?",
+  "leaveBody": "This file isn't saved or shared yet.",
+  "leave": "Leave",
+  "stay": "Stay",
+  "discardPdfTitle": "Discard this PDF?",
+  "discardPdfBody": "The pages you added will be removed.",
+  "checkingStore": "Checking your purchases"
 }

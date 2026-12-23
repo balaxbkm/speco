@@ -5,7 +5,7 @@ import '../../presets/domain/exam_preset.dart';
 
 /// A finished file and everything the result screen says about it.
 class ProcessedResult {
-  const ProcessedResult({
+  ProcessedResult({
     required this.id,
     required this.bytes,
     required this.preset,
@@ -19,9 +19,10 @@ class ProcessedResult {
     this.sourceWidth,
     this.sourceHeight,
     this.pages = const [],
+    int? pageCount,
     this.saved = false,
     this.counted = false,
-  });
+  }) : pageCount = pageCount ?? pages.length;
 
   final String id;
   final Uint8List bytes;
@@ -44,6 +45,9 @@ class ProcessedResult {
   /// Page pictures, for PDFs.
   final List<Uint8List> pages;
 
+  /// History keeps a picture of the first page only.
+  final int pageCount;
+
   SizeStatus get sizeStatus => preset.window.status(bytes.length);
   bool get sizeMatches =>
       preset.isPdf || (width == preset.width && height == preset.height);
@@ -65,6 +69,7 @@ class ProcessedResult {
         sourceWidth: sourceWidth,
         sourceHeight: sourceHeight,
         pages: pages,
+        pageCount: pageCount,
         saved: saved ?? this.saved,
         counted: counted ?? this.counted,
       );

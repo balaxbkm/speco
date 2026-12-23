@@ -19,6 +19,8 @@ class SettingsScreen extends ConsumerWidget {
 
   Future<void> _restore(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
+    // The store can take a few seconds to answer.
+    showNote(context, l.checkingStore);
     final r = await ref.read(monetizationProvider.notifier).restore();
     if (!context.mounted) return;
     showNote(context, switch (r) {

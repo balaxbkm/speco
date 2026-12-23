@@ -1177,12 +1177,16 @@ class LabeledField extends StatelessWidget {
     this.autofocus = false,
     this.action = TextInputAction.next,
     this.capitals = TextCapitalization.none,
+    this.onDone,
   });
   final String label;
   final TextEditingController controller;
   final String? suffix, error, hint;
   final bool edited, numeric, autofocus;
   final ValueChanged<String>? onChanged;
+
+  /// Runs when the keyboard's Done key is pressed.
+  final VoidCallback? onDone;
   final int? maxLength;
   final TextInputAction action;
   final TextCapitalization capitals;
@@ -1195,6 +1199,7 @@ class LabeledField extends StatelessWidget {
       borderSide: BorderSide(color: c.custom, width: 2),
     );
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ExcludeSemantics(
@@ -1212,6 +1217,7 @@ class LabeledField extends StatelessWidget {
             onChanged: onChanged,
             maxLength: maxLength,
             textInputAction: action,
+            onSubmitted: onDone == null ? null : (_) => onDone!(),
             textCapitalization: capitals,
             keyboardType: numeric
                 ? const TextInputType.numberWithOptions(decimal: true)

@@ -10,12 +10,13 @@ class HistoryEntry {
     required this.width,
     required this.height,
     required this.time,
+    this.pages = 0,
     this.path = '',
     this.thumbPath = '',
   });
   final String id, fileName, title, path, thumbPath;
   final ExamPreset preset;
-  final int bytes, width, height;
+  final int bytes, width, height, pages;
   final DateTime time;
 
   Map<String, dynamic> toJson() => {
@@ -29,6 +30,7 @@ class HistoryEntry {
     'bytes': bytes,
     'width': width,
     'height': height,
+    'pages': pages,
     'time': time.millisecondsSinceEpoch,
   };
 
@@ -50,6 +52,7 @@ class HistoryEntry {
       bytes: j['bytes'] as int,
       width: j['width'] as int,
       height: j['height'] as int,
+      pages: j['pages'] as int? ?? 0,
       time: DateTime.fromMillisecondsSinceEpoch(j['time'] as int),
       path: path,
       thumbPath: preset.isPdf ? '$folder/$id.thumb.jpg' : path,

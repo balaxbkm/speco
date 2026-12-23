@@ -31,11 +31,17 @@ class MergeState {
     this.working = false,
     this.adding = false,
     this.failed = false,
+    this.unsaved = false,
   });
   final ExamPreset preset;
   final List<PdfPageItem> pages;
   final PdfResult? result;
   final bool working, adding, failed;
+
+  /// Whether leaving now would lose work that is in no finished file.
+  final bool unsaved;
+
+  bool get ready => result != null && !working && !adding && !failed;
 
   bool get isPlain => preset.id == _plainPdf.id;
 
@@ -47,6 +53,7 @@ class MergeState {
     bool? working,
     bool? adding,
     bool? failed,
+    bool? unsaved,
   }) => MergeState(
     preset: preset ?? this.preset,
     pages: pages ?? this.pages,
@@ -54,6 +61,7 @@ class MergeState {
     working: working ?? this.working,
     adding: adding ?? this.adding,
     failed: failed ?? this.failed,
+    unsaved: unsaved ?? this.unsaved,
   );
 }
 
@@ -63,7 +71,10 @@ final mergeProvider = NotifierProvider<MergeController, MergeState>(
 
 class MergeController extends Notifier<MergeState> {
   Timer? _timer;
-  int _run = 0, _nextId = 0;
+  int _run = 0, _nextId = 0, _nextFile = 0;
+
+  /// Changes with every new PDF, so slow pages never join the wrong one.
+  int _job = 0;
 
   @override
   MergeState build() {
@@ -74,6 +85,7 @@ class MergeController extends Notifier<MergeState> {
   void start([ExamPreset? preset]) {
     _timer?.cancel();
     _run++;
+    _job++;
     state = MergeState(preset: preset ?? _plainPdf);
   }
 
@@ -91,6 +103,7 @@ class MergeController extends Notifier<MergeState> {
   /// Returns how many images could not be read.
   Future<int> addImages(List<Uint8List> files) async {
     var bad = 0;
+    final job = _job;
     state = state.copyWith(adding: true);
     try {
       for (final f in files) {
@@ -99,13 +112,13 @@ class MergeController extends Notifier<MergeState> {
           final rgba = await rgbaOf(s.image);
           final w = s.image.width, h = s.image.height;
           s.image.dispose();
-          await _append(rgba, w, h, f.length);
+          if (!await _append(job, rgba, w, h, _nextFile++, f.length)) return 0;
         } on UnreadableImage {
           bad++;
         }
       }
     } finally {
-      state = state.copyWith(adding: false);
+      if (job == _job) state = state.copyWith(adding: false);
     }
     _schedule();
     return bad;
@@ -114,32 +127,59 @@ class MergeController extends Notifier<MergeState> {
   /// Returns how many PDFs could not be read.
   Future<int> addPdfs(List<Uint8List> files) async {
     var bad = 0;
+    final job = _job;
     state = state.copyWith(adding: true);
     try {
       for (final f in files) {
         try {
+          final file = _nextFile++;
           await for (final p in ref.read(mediaProvider).pdfPages(f)) {
-            await _append(p.rgba, p.width, p.height, f.length);
+            if (!await _append(
+              job,
+              p.rgba,
+              p.width,
+              p.height,
+              file,
+              f.length,
+            )) {
+              return 0;
+            }
           }
         } on MediaException {
           bad++;
         }
       }
     } finally {
-      state = state.copyWith(adding: false);
+      if (job == _job) state = state.copyWith(adding: false);
     }
     _schedule();
     return bad;
   }
 
-  Future<void> _append(Uint8List rgba, int w, int h, int source) async {
+  /// Returns false if the user has left this PDF.
+  Future<bool> _append(
+    int job,
+    Uint8List rgba,
+    int w,
+    int h,
+    int file,
+    int fileBytes,
+  ) async {
+    if (job != _job) return false;
     final jpeg = await Isolate.run(() => encodeWorkingJpeg(rgba, w, h));
+    if (job != _job || !ref.mounted) return false;
     state = state.copyWith(
       pages: [
         ...state.pages,
-        PdfPageItem(id: _nextId++, jpeg: jpeg, sourceBytes: source),
+        PdfPageItem(
+          id: _nextId++,
+          jpeg: jpeg,
+          file: file,
+          fileBytes: fileBytes,
+        ),
       ],
     );
+    return true;
   }
 
   void rotate(int id) =>
@@ -172,10 +212,15 @@ class MergeController extends Notifier<MergeState> {
     final run = ++_run;
     _timer?.cancel();
     if (state.pages.isEmpty) {
-      state = state.copyWith(clearResult: true, working: false);
+      state = state.copyWith(
+        clearResult: true,
+        working: false,
+        failed: false,
+        unsaved: false,
+      );
       return;
     }
-    state = state.copyWith(working: true, failed: false);
+    state = state.copyWith(working: true, failed: false, unsaved: true);
     _timer = Timer(const Duration(milliseconds: 250), () async {
       try {
         final r = await ref
@@ -200,6 +245,7 @@ class MergeController extends Notifier<MergeState> {
 
   ProcessedResult finish() {
     final r = state.result!;
+    state = state.copyWith(unsaved: false);
     return ProcessedResult(
       id: '${DateTime.now().microsecondsSinceEpoch}',
       bytes: r.bytes,
@@ -207,7 +253,8 @@ class MergeController extends Notifier<MergeState> {
       fileName: state.preset.fileStem,
       padded: r.padded,
       pages: r.previews,
-      sourceBytes: state.pages.fold<int>(0, (s, p) => s + p.sourceBytes),
+      sourceBytes: {for (final p in state.pages) p.file: p.fileBytes}.values
+          .fold<int>(0, (s, b) => s + b),
     );
   }
 }

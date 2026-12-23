@@ -161,7 +161,7 @@ class _PresetSheetState extends ConsumerState<PresetSheet> {
                               ),
                             _spec(
                               l.fileSize,
-                              '${rangeText(now.window)} KB',
+                              kbLabel(context, now.window),
                               now.changed.contains(SpecField.minKb) ||
                                   now.changed.contains(SpecField.maxKb),
                             ),

@@ -81,6 +81,19 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
   }
 
   Future<void> _done() async {
+    final r = ref.read(resultProvider)!, l = context.l10n;
+    // Shared files and files from history already count as kept.
+    if (!r.saved &&
+        !r.counted &&
+        !await confirm(
+          context,
+          title: l.leaveTitle,
+          body: l.leaveBody,
+          yes: l.leave,
+          no: l.stay,
+        )) {
+      return;
+    }
     // The result has been on screen since before this tap.
     await ref.read(monetizationProvider.notifier).maybeShowInterstitial();
     if (mounted) context.go('/');
@@ -106,6 +119,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
           maxLength: 80,
           autofocus: true,
           action: TextInputAction.done,
+          onDone: () => Navigator.pop(context, text.text),
         ),
         actions: [
           TextButton(
@@ -140,8 +154,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             title: '$kb KB',
             titleStyle: SpecoText.readout.copyWith(fontSize: 32),
             body: r.preset.isOverridden || r.preset.isCustom
-                ? l.matchesEdited(rangeText(w))
-                : l.matchesPreset(r.preset.title, rangeText(w)),
+                ? l.matchesEdited(kbLabel(context, w))
+                : l.matchesPreset(r.preset.title, kbLabel(context, w)),
           )
         else
           _FailCard(r),
@@ -190,7 +204,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             CheckRow(
               l.pageSize,
               r.preset.pageSize!.label,
-              r.pages.isEmpty ? l.exact : l.pdfPages(r.pages.length),
+              r.pageCount == 0 ? l.exact : l.pdfPages(r.pageCount),
               SizeStatus.ready,
             )
           else
@@ -204,7 +218,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             SizeStatus.over => l.over,
             SizeStatus.under => l.under,
             SizeStatus.near => l.near,
-            SizeStatus.ready => rangeText(w),
+            SizeStatus.ready =>
+              w.minKb == 0 ? kbLabel(context, w) : rangeText(w),
           }, r.sizeStatus),
           CheckRow(
             l.format,

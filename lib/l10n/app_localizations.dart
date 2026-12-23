@@ -646,13 +646,13 @@ abstract class AppLocalizations {
   /// No description provided for @matchesPreset.
   ///
   /// In en, this message translates to:
-  /// **'Matches the {preset} preset, {range} KB'**
+  /// **'Matches the {preset} preset, {range}'**
   String matchesPreset(String preset, String range);
 
   /// No description provided for @matchesEdited.
   ///
   /// In en, this message translates to:
-  /// **'Matches your edited limits, {range} KB'**
+  /// **'Fits the limits you chose, {range}'**
   String matchesEdited(String range);
 
   /// No description provided for @overBy.
@@ -1392,6 +1392,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad'**
   String get ad;
+
+  /// No description provided for @leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get leaveTitle;
+
+  /// No description provided for @leaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t saved or shared yet.'**
+  String get leaveBody;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @discardPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this PDF?'**
+  String get discardPdfTitle;
+
+  /// No description provided for @discardPdfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The pages you added will be removed.'**
+  String get discardPdfBody;
+
+  /// No description provided for @checkingStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your purchases'**
+  String get checkingStore;
 }
 
 class _AppLocalizationsDelegate

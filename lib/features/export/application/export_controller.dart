@@ -21,11 +21,21 @@ class ExportController extends Notifier<ProcessedResult?> {
   void rename(String name) {
     final r = state;
     if (r == null) return;
-    // A new name is a new file on the phone, so allow saving it again.
-    state = r.copyWith(
-      fileName: safeFileName(name, fallback: r.fileName),
-      saved: false,
+    // People often type the extension too.
+    final ext = RegExp(
+      r.preset.format.extension == 'jpg'
+          ? r'\.jpe?g\s*$'
+          : '\\.${r.preset.format.extension}\\s*\$',
+      caseSensitive: false,
     );
+    final next = safeFileName(name.replaceAll(ext, ''), fallback: r.fileName);
+    if (next == r.fileName) return;
+    // A new name is a new file on the phone, so allow saving it again.
+    final renamed = r.copyWith(fileName: next, saved: false);
+    state = renamed;
+    if (r.counted) {
+      ref.read(historyProvider.notifier).rename(r.id, renamed.fullName);
+    }
   }
 
   /// Throws [MediaException]. Returns false if the user backed out.

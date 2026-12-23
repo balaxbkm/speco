@@ -97,6 +97,137 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final media = MediaQuery.of(context);
     final stage = (media.size.height * .38).clamp(200.0, 420.0);
     final typing = media.viewInsets.bottom > 0;
+    final wide =
+        media.size.width > media.size.height && media.size.height < 600;
+    final controls = Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: p == null
+                        ? null
+                        : SpecPill(l.lockedSize(dimensionText(p))),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.rotate,
+                  onPressed: editor.rotate,
+                  icon: const Icon(SpecoIcons.rotateRight),
+                ),
+                IconButton(
+                  tooltip: l.adjust,
+                  isSelected: _adjust,
+                  color: _adjust ? context.colors.primary : null,
+                  onPressed: () => setState(() => _adjust = !_adjust),
+                  icon: const Icon(SpecoIcons.tune),
+                ),
+              ],
+            ),
+            if (_adjust) ...[
+              SpecoCard(
+                child: Column(
+                  children: [
+                    _slider(
+                      l.zoom,
+                      s.crop.zoom,
+                      1,
+                      Crop.maxZoom,
+                      '${s.crop.zoom.toStringAsFixed(1)}×',
+                      (v) => editor.setCrop(s.crop.copyWith(zoom: v)),
+                    ),
+                    _slider(
+                      l.straighten,
+                      s.crop.tilt,
+                      -Crop.maxTilt,
+                      Crop.maxTilt,
+                      '${s.crop.tilt.toStringAsFixed(1)}°',
+                      (v) => editor.setCrop(s.crop.copyWith(tilt: v)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (p == null) ...[
+              RowCard(
+                title: l.choosePreset,
+                subtitle: l.choosePresetHint,
+                leading: Icon(kindIcon(s.kind), color: context.colors.primary),
+                onTap: _choose,
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (s.kind != DocumentKind.photo) ...[
+              ToggleCard(
+                title: l.cleanSignature,
+                subtitle: l.cleanHint,
+                value: s.clean,
+                onChanged: editor.setClean,
+                child: _strength(context, s, editor),
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (s.encoded?.inkUnclear ?? false) ...[
+              NoticeCard(l.inkUnclear, warning: true),
+              const SizedBox(height: 10),
+            ],
+            if (s.failed) ...[
+              NoticeCard(l.somethingWrong, warning: true),
+              const SizedBox(height: 10),
+            ],
+            if (p != null) ...[
+              SizeCard(
+                window: p.window,
+                bytes: s.failed ? null : s.encoded?.bytes.length,
+                working: s.working,
+                onLess: s.target! > p.window.minBytes
+                    ? () => editor.nudge(-1)
+                    : null,
+                onMore: s.target! < p.window.maxBytes
+                    ? () => editor.nudge(1)
+                    : null,
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (s.kind == DocumentKind.photo)
+              ToggleCard(
+                title: l.strip,
+                subtitle: l.stripHint,
+                value: s.stampOn,
+                onChanged: (v) => editor.setStamp(on: v),
+                child: Column(
+                  children: [
+                    LabeledField(
+                      label: l.stripName,
+                      controller: _name,
+                      maxLength: 40,
+                      capitals: TextCapitalization.characters,
+                      error: s.stampReadable ? null : l.stripTooLong,
+                      onChanged: (v) => editor.setStamp(name: v),
+                    ),
+                    const SizedBox(height: 10),
+                    LabeledField(
+                      label: l.stripDate,
+                      controller: _date,
+                      maxLength: 10,
+                      numeric: false,
+                      action: TextInputAction.done,
+                      onChanged: (v) => editor.setStamp(date: v),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (popped, _) {
@@ -136,145 +267,26 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                   child: Text(l.reset),
                 ),
               ),
-              CropStage(height: typing ? stage * .6 : stage),
               Expanded(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 600),
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: p == null
-                                    ? null
-                                    : SpecPill(l.lockedSize(dimensionText(p))),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: l.rotate,
-                              onPressed: editor.rotate,
-                              icon: const Icon(SpecoIcons.rotateRight),
-                            ),
-                            IconButton(
-                              tooltip: l.adjust,
-                              isSelected: _adjust,
-                              color: _adjust ? context.colors.primary : null,
-                              onPressed: () =>
-                                  setState(() => _adjust = !_adjust),
-                              icon: const Icon(SpecoIcons.tune),
-                            ),
-                          ],
-                        ),
-                        if (_adjust) ...[
-                          SpecoCard(
-                            child: Column(
-                              children: [
-                                _slider(
-                                  l.zoom,
-                                  s.crop.zoom,
-                                  1,
-                                  Crop.maxZoom,
-                                  '${s.crop.zoom.toStringAsFixed(1)}×',
-                                  (v) =>
-                                      editor.setCrop(s.crop.copyWith(zoom: v)),
-                                ),
-                                _slider(
-                                  l.straighten,
-                                  s.crop.tilt,
-                                  -Crop.maxTilt,
-                                  Crop.maxTilt,
-                                  '${s.crop.tilt.toStringAsFixed(1)}°',
-                                  (v) =>
-                                      editor.setCrop(s.crop.copyWith(tilt: v)),
-                                ),
-                              ],
+                // Sideways phones are too short to stack the two.
+                child: wide
+                    ? Row(
+                        children: [
+                          Expanded(
+                            child: LayoutBuilder(
+                              builder: (context, box) =>
+                                  CropStage(height: box.maxHeight),
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          Expanded(child: controls),
                         ],
-                        if (p == null) ...[
-                          RowCard(
-                            title: l.choosePreset,
-                            subtitle: l.choosePresetHint,
-                            leading: Icon(
-                              kindIcon(s.kind),
-                              color: context.colors.primary,
-                            ),
-                            onTap: _choose,
-                          ),
-                          const SizedBox(height: 10),
+                      )
+                    : Column(
+                        children: [
+                          CropStage(height: typing ? stage * .6 : stage),
+                          Expanded(child: controls),
                         ],
-                        if (s.kind != DocumentKind.photo) ...[
-                          ToggleCard(
-                            title: l.cleanSignature,
-                            subtitle: l.cleanHint,
-                            value: s.clean,
-                            onChanged: editor.setClean,
-                            child: _strength(context, s, editor),
-                          ),
-                          const SizedBox(height: 10),
-                        ],
-                        if (s.encoded?.inkUnclear ?? false) ...[
-                          NoticeCard(l.inkUnclear, warning: true),
-                          const SizedBox(height: 10),
-                        ],
-                        if (s.failed) ...[
-                          NoticeCard(l.somethingWrong, warning: true),
-                          const SizedBox(height: 10),
-                        ],
-                        if (p != null) ...[
-                          SizeCard(
-                            window: p.window,
-                            bytes: s.encoded?.bytes.length,
-                            working: s.working,
-                            onLess: s.target! > p.window.minBytes
-                                ? () => editor.nudge(-1)
-                                : null,
-                            onMore: s.target! < p.window.maxBytes
-                                ? () => editor.nudge(1)
-                                : null,
-                          ),
-                          const SizedBox(height: 10),
-                        ],
-                        if (s.kind == DocumentKind.photo)
-                          ToggleCard(
-                            title: l.strip,
-                            subtitle: l.stripHint,
-                            value: s.stampOn,
-                            onChanged: (v) => editor.setStamp(on: v),
-                            child: Column(
-                              children: [
-                                LabeledField(
-                                  label: l.stripName,
-                                  controller: _name,
-                                  maxLength: 40,
-                                  capitals: TextCapitalization.characters,
-                                  error: s.stampReadable
-                                      ? null
-                                      : l.stripTooLong,
-                                  onChanged: (v) => editor.setStamp(name: v),
-                                ),
-                                const SizedBox(height: 10),
-                                LabeledField(
-                                  label: l.stripDate,
-                                  controller: _date,
-                                  maxLength: 10,
-                                  numeric: false,
-                                  action: TextInputAction.done,
-                                  onChanged: (v) => editor.setStamp(date: v),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
+                      ),
               ),
             ],
           ),

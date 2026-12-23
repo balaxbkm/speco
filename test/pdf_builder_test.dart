@@ -21,7 +21,7 @@ PdfPageItem scan(int id, {int w = 1240, int h = 1754, bool blank = false}) {
     p.setRgb(v, v, v);
   }
   final b = img.encodeJpg(i, quality: 92);
-  return PdfPageItem(id: id, jpeg: b, sourceBytes: b.length);
+  return PdfPageItem(id: id, jpeg: b, file: id, fileBytes: b.length);
 }
 
 int pages(Uint8List b) =>

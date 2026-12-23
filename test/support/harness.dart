@@ -11,6 +11,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speco/app.dart';
 import 'package:speco/core/platform/gateways.dart';
 import 'package:speco/core/storage/prefs.dart';
+import 'package:speco/features/editor/application/editor_controller.dart';
+import 'package:speco/features/editor/data/image_processor_service.dart';
 import 'package:speco/features/monetization/application/monetization_service.dart';
 import 'package:speco/features/monetization/data/ads_gateway.dart';
 import 'package:speco/features/monetization/data/store_gateway.dart';
@@ -22,6 +24,13 @@ class FakeMedia implements MediaGateway {
   List<Uint8List> many = [];
   MediaFailure? fail;
   final saved = <String, int>{}, shared = <String>[];
+  final files = <String, Uint8List>{};
+
+  /// Pages in every picked PDF. None means a damaged or locked file.
+  List<({Uint8List rgba, int width, int height})> pdf = [];
+
+  /// Holds back the pages of a PDF until it completes, like a slow phone.
+  Completer<void>? gate;
 
   @override
   Future<Uint8List?> pickImage({required bool camera}) async {
@@ -38,19 +47,29 @@ class FakeMedia implements MediaGateway {
   @override
   Future<Uint8List?> recoverLostImage() async => null;
   @override
-  Stream<({Uint8List rgba, int width, int height})> pdfPages(Uint8List _) =>
-      throw const MediaException(MediaFailure.unreadable);
+  Stream<({Uint8List rgba, int width, int height})> pdfPages(
+    Uint8List _,
+  ) async* {
+    if (pdf.isEmpty) throw const MediaException(MediaFailure.unreadable);
+    for (final p in pdf) {
+      await gate?.future;
+      yield p;
+    }
+  }
+
   @override
   Future<void> saveImage(File f) async {
     if (fail == MediaFailure.noSpace) {
       throw const MediaException(MediaFailure.noSpace);
     }
     saved[f.uri.pathSegments.last] = f.lengthSync();
+    files[f.uri.pathSegments.last] = f.readAsBytesSync();
   }
 
   @override
   Future<bool> savePdf(Uint8List b, String name) async {
     saved[name] = b.length;
+    files[name] = b;
     return true;
   }
 
@@ -110,6 +129,7 @@ class Harness {
     double text = 1,
     bool dark = false,
     Map<String, Object> saved = const {},
+    ImageProcessorService? processor,
   }) async {
     if (!_fonts) {
       _fonts = true;
@@ -153,6 +173,8 @@ class Harness {
           mediaProvider.overrideWithValue(media),
           adsGatewayProvider.overrideWithValue(ads),
           storeGatewayProvider.overrideWithValue(store),
+          if (processor != null)
+            imageProcessorProvider.overrideWithValue(processor),
         ],
         child: RepaintBoundary(key: _boundary, child: const SpecoApp()),
       ),
@@ -198,6 +220,29 @@ class Harness {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(f);
     await settle();
+  }
+
+  /// Scrolls the current screen to its top.
+  Future<void> top() async {
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+    await settle();
+  }
+
+  /// The phone's own back button.
+  Future<void> back() async {
+    await tester.binding.handlePopRoute();
+    await settle();
+  }
+
+  /// From Home to a finished photo on the result screen.
+  Future<void> makePhoto() async {
+    media.next = await portrait();
+    await tapText('IBPS / SBI');
+    await tap(find.text('200×230 px').first);
+    await tapText('Gallery');
+    await waitFor(find.text('Portal Ready'));
+    await tapText('Create file');
+    await waitFor(find.text('Ready to upload'));
   }
 
   Future<void> tapText(String s) => tap(find.text(s).last);

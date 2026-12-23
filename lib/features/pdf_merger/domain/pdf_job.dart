@@ -8,10 +8,14 @@ class PdfPageItem {
   const PdfPageItem({
     required this.id,
     required this.jpeg,
-    required this.sourceBytes,
+    required this.file,
+    required this.fileBytes,
     this.turns = 0,
   });
-  final int id, sourceBytes;
+
+  /// [file] is shared by all pages that came from the same picked file, and
+  /// [fileBytes] is the size of that whole file.
+  final int id, file, fileBytes;
   final Uint8List jpeg;
 
   /// Clockwise quarter turns chosen by the user.
@@ -20,7 +24,8 @@ class PdfPageItem {
   PdfPageItem rotated() => PdfPageItem(
     id: id,
     jpeg: jpeg,
-    sourceBytes: sourceBytes,
+    file: file,
+    fileBytes: fileBytes,
     turns: (turns + 1) % 4,
   );
 }

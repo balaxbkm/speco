@@ -46,6 +46,7 @@ class History extends AsyncNotifier<List<HistoryEntry>> {
       bytes: r.bytes.length,
       width: r.width,
       height: r.height,
+      pages: r.pageCount,
       time: DateTime.now(),
     ).toJson();
     final entry = HistoryEntry.fromJson(json, _folder);
@@ -59,6 +60,16 @@ class History extends AsyncNotifier<List<HistoryEntry>> {
     }
     await _store(next.take(_limit).toList());
   }
+
+  Future<void> rename(String id, String fileName) async => _store([
+    for (final e in await future)
+      e.id == id
+          ? HistoryEntry.fromJson({
+              ...e.toJson(),
+              'fileName': fileName,
+            }, _folder)
+          : e,
+  ]);
 
   Future<void> remove(HistoryEntry e) async {
     await _store([
@@ -103,6 +114,7 @@ class History extends AsyncNotifier<List<HistoryEntry>> {
         pages: e.preset.isPdf && thumb.existsSync()
             ? [await thumb.readAsBytes()]
             : const [],
+        pageCount: e.pages,
       );
     } on FileSystemException {
       return null;

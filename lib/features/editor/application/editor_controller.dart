@@ -61,6 +61,7 @@ class EditorState {
       preset != null &&
       encoded != null &&
       !working &&
+      !failed &&
       !encoded!.inkUnclear &&
       stampReadable;
 

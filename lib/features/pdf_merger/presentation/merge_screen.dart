@@ -85,6 +85,7 @@ class MergeScreen extends ConsumerWidget {
               autofocus: true,
               action: TextInputAction.done,
               error: text.text.isEmpty || ok ? null : l.errMax,
+              onDone: ok ? () => Navigator.pop(context, n) : null,
               onChanged: (_) => setState(() {}),
             ),
             actions: [
@@ -109,8 +110,8 @@ class MergeScreen extends ConsumerWidget {
     final s = ref.watch(mergeProvider);
     final merge = ref.read(mergeProvider.notifier);
     final l = context.l10n, w = s.preset.window;
-    final ready = s.result != null && !s.working && !s.adding;
-    return SpecoScaffold(
+    final ready = s.ready;
+    final screen = SpecoScaffold(
       title: l.mergePdf,
       trailing: TextButton(
         onPressed: ready ? () => context.push('/merge/preview') : null,
@@ -186,7 +187,7 @@ class MergeScreen extends ConsumerWidget {
         if (s.pages.isNotEmpty)
           SizeCard(
             window: w,
-            bytes: s.result?.bytes.length,
+            bytes: s.failed ? null : s.result?.bytes.length,
             working: s.working,
             steppers: false,
           ),
@@ -198,6 +199,24 @@ class MergeScreen extends ConsumerWidget {
           NoticeCard(l.hardToRead, warning: true),
         ],
       ],
+    );
+    return PopScope(
+      canPop: !s.unsaved && !s.adding,
+      onPopInvokedWithResult: (popped, _) async {
+        if (popped) return;
+        if (await confirm(
+              context,
+              title: l.discardPdfTitle,
+              body: l.discardPdfBody,
+              yes: l.discard,
+              no: l.keepEditing,
+            ) &&
+            context.mounted) {
+          merge.start();
+          context.pop();
+        }
+      },
+      child: screen,
     );
   }
 }
